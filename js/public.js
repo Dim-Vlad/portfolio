@@ -67,7 +67,7 @@ const SOCIAL_ICONS = {
   reddit: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07c0-1.2-.98-2.17-2.18-2.17-.58 0-1.1.23-1.5.6-1.45-1-3.4-1.64-5.56-1.72l.95-4.45 3.1.66a1.56 1.56 0 103.06.06c0-.86-.7-1.56-1.56-1.56-.6 0-1.13.35-1.39.86l-3.46-.74a.4.4 0 00-.48.31l-1.06 4.99c-2.2.07-4.18.7-5.65 1.72a2.16 2.16 0 00-1.5-.6A2.17 2.17 0 002 12.07c0 .85.49 1.58 1.2 1.94a3.9 3.9 0 00-.05.62c0 3.15 3.67 5.71 8.2 5.71 4.53 0 8.2-2.56 8.2-5.71 0-.21-.02-.42-.05-.62a2.17 2.17 0 001.2-1.94zM8.35 13.5a1.56 1.56 0 113.12 0 1.56 1.56 0 01-3.12 0zm7.57 3.65c-.95.95-2.78 1.02-3.32 1.02-.54 0-2.37-.07-3.32-1.02a.36.36 0 01.5-.5c.6.6 1.88.82 2.82.82.94 0 2.22-.22 2.82-.82a.36.36 0 01.5.5zm-.27-2.09a1.56 1.56 0 110-3.12 1.56 1.56 0 010 3.12z"/></svg>',
 };
 
-function setupContact() {
+export function setupContact() {
   const modal = document.getElementById("contact-modal");
   if (!modal) return;
 
@@ -200,11 +200,13 @@ export function cardHTML(p) {
   if (p.repo_url) links.push(`<a class="card-link" href="${esc(p.repo_url)}" target="_blank" rel="noopener">Code</a>`);
   const linksHTML = links.length ? `<div class="card-links">${links.join("")}</div>` : "";
 
-  return `<article class="card${p.featured ? " is-featured" : ""}">
+  const pageUrl = `projet.html?id=${encodeURIComponent(p.id)}`;
+
+  return `<article class="card is-clickable${p.featured ? " is-featured" : ""}">
     <div style="position:relative">${media}${featured}</div>
     <div class="card-body">
       ${p.category ? `<div class="card-cat">${esc(p.category)}</div>` : ""}
-      <h3>${esc(p.title)}</h3>
+      <h3><a class="card-stretch" href="${esc(pageUrl)}">${esc(p.title)}</a></h3>
       <p>${esc(p.description || "")}</p>
       ${tags ? `<div class="tags">${tags}</div>` : ""}
       ${linksHTML}
@@ -235,7 +237,7 @@ if (searchInput) {
 }
 
 /* Bandeau mode démo */
-if (!isConfigured) {
+if (!isConfigured && grid) {
   const banner = document.getElementById("demo-banner");
   if (banner) banner.style.display = "block";
 }

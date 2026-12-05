@@ -12,6 +12,7 @@ export const supabase = isConfigured
   : null;
 
 export const BUCKET = "project-images";
+export const FILES_BUCKET = "project-files";
 
 /* ---- Lecture des projets (publique) ---- */
 export async function fetchProjects() {
@@ -25,6 +26,17 @@ export async function fetchProjects() {
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data || [];
+}
+
+/* ---- Lecture d'un seul projet (page dédiée) ---- */
+export async function fetchProject(id) {
+  if (!isConfigured) {
+    const all = await fetchProjects();
+    return all.find((p) => String(p.id) === String(id)) || null;
+  }
+  const { data, error } = await supabase.from("projects").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data;
 }
 
 /* ---- Écriture (admin, authentifié) ---- */
@@ -83,15 +95,31 @@ export async function saveSetting(key, value) {
   if (error) throw error;
 }
 
-/* ---- Upload d'une image de couverture ---- */
-export async function uploadImage(file) {
+/* ---- Upload d'une image (couverture ou galerie) ---- */
+export async function uploadImage(file, folder = "covers") {
   const ext = (file.name.split(".").pop() || "png").toLowerCase();
-  const path = `covers/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+  const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
     cacheControl: "3600",
     upsert: false,
   });
   if (error) throw error;
   const { data } = supabase.storage.from(BUCKET).getPublicUrl(path);
+  return data.publicUrl;
+}
+
+/* ---- Upload d'un fichier téléchargeable (.exe, .zip…) ----
+   Le nom d'origine est conservé dans le chemin, et l'URL publique force
+   le téléchargement (Content-Disposition: attachment) sous ce nom. */
+export async function uploadDownload(file) {
+  const safeName = file.name.replace(/[^\w.\-]+/g, "_");
+  const path = `${Date.now()}/${safeName}`;
+  const { error } = await supabase.storage.from(FILES_BUCKET).upload(path, file, {
+    cacheControl: "3600",
+    upsert: false,
+    contentType: file.type || "application/octet-stream",
+  });
+  if (error) throw error;
+  const { data } = supabase.storage.from(FILES_BUCKET).getPublicUrl(path, { download: safeName });
   return data.publicUrl;
 }

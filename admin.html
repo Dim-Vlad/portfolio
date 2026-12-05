@@ -107,6 +107,32 @@
               <input id="f-repo" type="url" placeholder="https://github.com/…" />
             </div>
           </div>
+
+          <div class="contact-divider" style="margin:26px 0 16px">Page dédiée du projet</div>
+          <div class="field">
+            <label for="f-long">Description détaillée</label>
+            <textarea id="f-long" style="min-height:150px" placeholder="Fonctionnalités, contexte, technologies… (laissez une ligne vide entre deux paragraphes)"></textarea>
+            <div class="hint">Affichée sur la page du projet. Si vide, la description courte est utilisée.</div>
+          </div>
+          <div class="field">
+            <label>Captures d'écran (galerie)</label>
+            <button type="button" class="btn btn-ghost" id="gallery-btn">Ajouter des images</button>
+            <input type="file" id="f-gallery-file" accept="image/*" multiple hidden />
+            <div class="gallery-edit" id="gallery-edit"></div>
+            <div class="hint">Vous pouvez en sélectionner plusieurs à la fois. L'image de couverture apparaît en premier.</div>
+          </div>
+          <div class="field">
+            <label>Fichier à télécharger (.exe, .zip, .msi…)</label>
+            <button type="button" class="btn btn-ghost" id="download-btn">Téléverser un fichier</button>
+            <input type="file" id="f-download-file" hidden />
+            <input id="f-download" placeholder="…ou collez un lien (ex. release GitHub)" style="margin-top:10px" />
+            <div class="hint">Limite Supabase gratuit : 50 Mo par fichier. Au-delà, utilisez un lien (GitHub Releases, Google Drive…).</div>
+          </div>
+          <div class="field">
+            <label for="f-download-label">Texte du bouton de téléchargement</label>
+            <input id="f-download-label" placeholder="Télécharger pour Windows (v1.0)" />
+          </div>
+
           <div class="field check">
             <input type="checkbox" id="f-featured" />
             <label for="f-featured" style="margin:0">Mettre à la une (badge ★)</label>

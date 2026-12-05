@@ -14,6 +14,7 @@ permettant d'**ajouter / modifier / supprimer** mes réalisations sans toucher a
 ```
 Portfolio/
 ├── index.html          → le portfolio public
+├── projet.html         → page dédiée d'un projet (projet.html?id=…) : galerie, description, téléchargement
 ├── admin.html          → l'espace privé (connexion + gestion)
 ├── css/style.css       → tout le design (clair/sombre, responsive)
 ├── js/
@@ -42,6 +43,9 @@ Portfolio/
 
    > Si vous aviez déjà exécuté une **ancienne** version de `schema.sql` (sans la table `settings`),
    > lancez en plus, une seule fois, le fichier [`supabase/02-settings.sql`](supabase/02-settings.sql).
+   >
+   > Pour les pages projet (galerie, description détaillée, fichier à télécharger), lancez aussi
+   > une fois [`supabase/03-project-page.sql`](supabase/03-project-page.sql).
 
 ### 2. Créer VOTRE compte (le seul autorisé)
 1. Dans Supabase : **Authentication → Users → Add user → Create new user**.

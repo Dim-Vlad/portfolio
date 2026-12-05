@@ -9,6 +9,7 @@ import {
   deleteProject,
   saveOrder,
   uploadImage,
+  uploadDownload,
   fetchSettings,
   saveSetting,
 } from "./supabase-client.js";
@@ -246,6 +247,62 @@ function openModal(project) {
   $("f-order").value = p.sort_order ?? 0;
   $("f-featured").checked = !!p.featured;
   $("img-preview").innerHTML = p.image_url ? `<img src="${esc(p.image_url)}" alt="" style="margin-top:10px;border-radius:10px;max-height:140px">` : "";
+  $("f-long").value = p.long_description || "";
+  $("f-download").value = p.download_url || "";
+  $("f-download-label").value = p.download_label || "";
+  gallery = [...(p.gallery || [])];
+  renderGalleryEdit();
+}
+
+/* ---------- Galerie (page dédiée) ---------- */
+let gallery = [];
+
+function renderGalleryEdit() {
+  const box = $("gallery-edit");
+  box.innerHTML = gallery
+    .map((src, i) => `<div class="g-item"><img src="${esc(src)}" alt=""><button type="button" class="g-del" data-i="${i}" title="Retirer">✕</button></div>`)
+    .join("");
+  box.querySelectorAll(".g-del").forEach((b) =>
+    b.addEventListener("click", () => { gallery.splice(Number(b.dataset.i), 1); renderGalleryEdit(); })
+  );
+}
+
+async function handleGalleryUpload(e) {
+  const files = [...(e.target.files || [])];
+  e.target.value = "";
+  if (!files.length) return;
+  const btn = $("gallery-btn");
+  btn.disabled = true;
+  let done = 0;
+  for (const file of files) {
+    btn.textContent = `Envoi ${++done}/${files.length}…`;
+    try {
+      gallery.push(await uploadImage(file, "gallery"));
+      renderGalleryEdit();
+    } catch (err) {
+      toast(`${file.name} : ${err.message || "échec du téléversement"}`, "error");
+    }
+  }
+  btn.disabled = false;
+  btn.textContent = "Ajouter des images";
+}
+
+async function handleDownloadUpload(e) {
+  const file = e.target.files?.[0];
+  e.target.value = "";
+  if (!file) return;
+  const btn = $("download-btn");
+  btn.disabled = true;
+  btn.textContent = `Envoi de ${file.name}…`;
+  try {
+    $("f-download").value = await uploadDownload(file);
+    toast("Fichier téléversé", "success");
+  } catch (err) {
+    toast(err.message || "Échec du téléversement", "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Téléverser un fichier";
+  }
 }
 
 function closeModal() { $("modal").classList.remove("open"); }
@@ -286,6 +343,10 @@ async function handleSubmit(e) {
     repo_url: $("f-repo").value.trim(),
     sort_order: parseInt($("f-order").value, 10) || 0,
     featured: $("f-featured").checked,
+    long_description: $("f-long").value.trim(),
+    gallery: [...gallery],
+    download_url: $("f-download").value.trim(),
+    download_label: $("f-download-label").value.trim(),
   };
   try {
     await saveProject(project);
@@ -402,6 +463,10 @@ if (isConfigured) {
   $("project-form").addEventListener("submit", handleSubmit);
   $("upload-btn").addEventListener("click", () => $("f-file").click());
   $("f-file").addEventListener("change", handleUpload);
+  $("gallery-btn").addEventListener("click", () => $("f-gallery-file").click());
+  $("f-gallery-file").addEventListener("change", handleGalleryUpload);
+  $("download-btn").addEventListener("click", () => $("f-download-file").click());
+  $("f-download-file").addEventListener("change", handleDownloadUpload);
 
   // Éditeur Présentation & parcours
   $("edit-content-btn").addEventListener("click", openContentModal);

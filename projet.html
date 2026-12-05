@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projet — Dimitri Garrigues</title>
+  <meta name="description" content="Présentation détaillée d'un projet de Dimitri Garrigues." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
+  <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img class="logo" src="img/dg-dev-icon.svg" alt="DG-Dev" width="46" height="46" />
+        <span class="full" id="brand-name">Dimitri Garrigues</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="index.html#projets">← Tous les projets</a>
+        <button class="btn btn-primary js-contact" type="button">Me contacter</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container project-page" id="project">
+    <div class="skeleton" style="height:320px;margin-top:40px"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© <span id="year"></span> <span id="footer-name">Dimitri Garrigues</span> — Tous droits réservés.</div>
+      <div class="footer-links">
+        <a href="index.html">Portfolio</a>
+        <a href="admin.html">Espace privé</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Visionneuse d'images -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lb-close" aria-label="Fermer">✕</button>
+    <button class="lb-btn lb-prev" id="lb-prev" aria-label="Image précédente">‹</button>
+    <img id="lb-img" alt="" />
+    <button class="lb-btn lb-next" id="lb-next" aria-label="Image suivante">›</button>
+    <div class="lb-count" id="lb-count"></div>
+  </div>
+
+  <!-- Fenêtre contact -->
+  <div class="modal-overlay" id="contact-modal">
+    <div class="modal">
+      <div class="contact-head">
+        <img class="contact-avatar" src="img/dg-dev-icon.svg" alt="DG-Dev" width="56" height="56" />
+        <div class="who">
+          <h3 id="contact-name">Dimitri Garrigues</h3>
+          <span id="contact-role">Développeur web autodidacte</span>
+        </div>
+        <button class="btn btn-icon btn-ghost" id="contact-close" aria-label="Fermer" style="margin-left:auto">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="contact-rows" id="contact-rows"></div>
+        <div class="contact-divider">Mes réseaux</div>
+        <div class="social-grid" id="contact-socials"></div>
+      </div>
+      <div class="modal-foot" style="justify-content:center">
+        <a class="btn btn-primary" id="contact-vcard" href="#" target="_blank" rel="noopener">⬇ Télécharger ma carte de visite</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script type="module" src="js/project.js"></script>
+</body>
+</html>
