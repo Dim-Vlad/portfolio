@@ -3,7 +3,7 @@
    Galerie d'images, description détaillée, téléchargement
    ========================================================= */
 import { fetchProject } from "./supabase-client.js";
-import { esc, setupContact } from "./public.js";
+import { esc, setupContact, youtubeId } from "./public.js";
 
 const cfg = window.PORTFOLIO_CONFIG || {};
 const root = document.getElementById("project");
@@ -73,6 +73,7 @@ function render(p) {
 
     <div class="project-layout">
       <article class="project-body">
+        ${videoHTML(p)}
         <h2>Présentation</h2>
         ${body || `<p class="muted">Description à venir.</p>`}
       </article>
@@ -86,6 +87,20 @@ function render(p) {
     </div>`;
 
   if (images.length) setupGallery(images);
+}
+
+function videoHTML(p) {
+  const id = youtubeId(p.video_url);
+  if (!id) return "";
+  return `<section class="project-video">
+    <h2>Vidéo</h2>
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0"
+        title="Vidéo : ${esc(p.title)}" loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </section>`;
 }
 
 function galleryHTML(images, title) {

@@ -529,7 +529,28 @@ img { max-width: 100%; display: block; }
 .modal-head h3 { margin: 0; font-size: 1.2rem; }
 /* Le <form> enveloppe le corps + le pied : il doit remplir la hauteur restante */
 .modal > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
-.modal-body { flex: 1 1 auto; min-height: 0; padding: 22px; overflow-y: auto; }
+.modal-body { flex: 1 1 auto; min-height: 0; padding: 22px; overflow-y: auto; scrollbar-gutter: stable; }
+
+/* Barre de défilement des modales */
+.modal-body::-webkit-scrollbar { width: 10px; }
+.modal-body::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--bg-soft) 80%, transparent);
+  border-left: 1px solid var(--border);
+}
+.modal-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--brand), var(--brand-2));
+  border-radius: 999px;
+  border: 2px solid var(--surface);
+  min-height: 40px;
+}
+.modal-body::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--brand-2), var(--brand-2));
+  box-shadow: var(--glow-cyan);
+}
+/* Firefox (et navigateurs sans ::-webkit-scrollbar) */
+@supports not selector(::-webkit-scrollbar) {
+  .modal-body { scrollbar-width: thin; scrollbar-color: var(--brand) var(--bg-soft); }
+}
 .modal-foot {
   flex: 0 0 auto;
   padding: 16px 22px;
@@ -555,7 +576,8 @@ img { max-width: 100%; display: block; }
   transition: border-color 0.2s;
 }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent), var(--glow-cyan); }
-.field textarea { resize: vertical; min-height: 84px; }
+/* Les zones de texte s'adaptent à leur contenu (voir autosize dans admin.js) */
+.field textarea { resize: none; min-height: 84px; overflow: hidden; line-height: 1.55; }
 .field .hint { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .check { display: flex; align-items: center; gap: 10px; }
@@ -753,8 +775,29 @@ img { max-width: 100%; display: block; }
 .card.is-clickable:hover h3 { color: var(--brand-2); }
 .card-stretch:focus-visible { outline: none; }
 .card.is-clickable:has(.card-stretch:focus-visible) { outline: 2px solid var(--brand-2); outline-offset: 3px; }
-/* Les liens secondaires (Voir le projet, Code) restent cliquables au-dessus */
-.card-links { position: relative; z-index: 2; }
+/* Bouton « Découvrir le projet » */
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--brand-2);
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--border));
+  transition: all 0.25s ease;
+}
+.card-cta svg { transition: transform 0.25s ease; }
+.card.is-clickable:hover .card-cta,
+.card.is-clickable:has(.card-stretch:focus-visible) .card-cta {
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  border-color: transparent;
+  box-shadow: 0 10px 26px -10px var(--brand), var(--glow-cyan);
+}
+.card.is-clickable:hover .card-cta svg { transform: translateX(5px); }
 
 /* ---------------- Page projet ---------------- */
 .project-page { padding-top: 28px; }
@@ -789,6 +832,16 @@ img { max-width: 100%; display: block; }
 .project-body h2 { margin: 0 0 14px; font-size: 1.4rem; letter-spacing: -0.02em; }
 .project-body p { color: var(--text-soft); font-size: 1.02rem; line-height: 1.7; margin: 0 0 16px; }
 .project-body .muted { color: var(--text-dim); }
+.project-video { margin-bottom: 36px; }
+.video-frame {
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--glass-brd);
+  background: #000;
+  box-shadow: var(--shadow);
+}
+.video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .project-aside { position: sticky; top: 92px; }
 .project-actions { display: flex; flex-direction: column; gap: 10px; }
 .project-actions .btn { margin-top: 0; }
@@ -821,6 +874,72 @@ img { max-width: 100%; display: block; }
 .lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
 .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: var(--text-soft); font-size: 0.88rem; }
+
+/* Admin : sections de la modale projet */
+.modal.modal-wide { max-width: 680px; }
+.form-section {
+  background: color-mix(in srgb, var(--bg-soft) 70%, transparent);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand);
+  border-radius: var(--radius-sm);
+  padding: 18px 18px 4px;
+  margin-bottom: 18px;
+}
+.form-section:last-child { margin-bottom: 0; }
+.form-section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px dashed var(--border);
+}
+.form-section-head .fs-ico {
+  flex: 0 0 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--border));
+}
+.form-section-head h4 { margin: 0; font-size: 1rem; letter-spacing: -0.01em; color: var(--text); }
+.form-section-head p { margin: 2px 0 0; font-size: 0.8rem; color: var(--text-dim); }
+/* Les champs posés sur le fond de section restent lisibles */
+.form-section .field input,
+.form-section .field textarea { background: var(--surface); }
+
+/* Admin : liste déroulante (catégorie) */
+.combo { position: relative; }
+.combo input { padding-right: 42px; }
+.combo-toggle {
+  position: absolute; top: 50%; right: 6px; transform: translateY(-50%);
+  width: 32px; height: 32px; display: grid; place-items: center;
+  border: none; border-radius: 8px; background: transparent;
+  color: var(--text-dim); cursor: pointer; transition: all 0.18s ease;
+}
+.combo-toggle:hover { color: var(--brand-2); background: color-mix(in srgb, var(--brand) 12%, transparent); }
+.combo-toggle svg { transition: transform 0.2s ease; }
+.combo.open .combo-toggle { color: var(--brand-2); }
+.combo.open .combo-toggle svg { transform: rotate(180deg); }
+.combo-menu {
+  position: absolute; z-index: 10; top: calc(100% + 6px); left: 0; right: 0;
+  margin: 0; padding: 6px; list-style: none;
+  max-height: 220px; overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--glass-brd);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow), var(--glow-cyan);
+  animation: pop 0.15s ease;
+}
+.combo-option {
+  padding: 9px 12px; border-radius: 8px; cursor: pointer;
+  font-size: 0.92rem; color: var(--text-soft);
+}
+.combo-option:hover, .combo-option.active { background: color-mix(in srgb, var(--brand) 18%, transparent); color: var(--text); }
+.combo-option.selected { color: var(--brand-2); font-weight: 600; }
+.combo-option.selected::after { content: "✓"; float: right; }
 
 /* Admin : vignettes de la galerie */
 .gallery-edit { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }

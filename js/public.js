@@ -195,10 +195,12 @@ export function cardHTML(p) {
   const featured = p.featured ? `<span class="card-featured">À la une</span>` : "";
   const tags = (p.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("");
 
-  const links = [];
-  if (p.live_url) links.push(`<a class="card-link primary" href="${esc(p.live_url)}" target="_blank" rel="noopener">Voir le projet ↗</a>`);
-  if (p.repo_url) links.push(`<a class="card-link" href="${esc(p.repo_url)}" target="_blank" rel="noopener">Code</a>`);
-  const linksHTML = links.length ? `<div class="card-links">${links.join("")}</div>` : "";
+  // Bouton d'appel : purement visuel, toute la carte est déjà un lien (.card-stretch)
+  const linksHTML = `<div class="card-links">
+    <span class="card-cta" aria-hidden="true">Découvrir le projet
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+    </span>
+  </div>`;
 
   const pageUrl = `projet.html?id=${encodeURIComponent(p.id)}`;
 
@@ -225,6 +227,28 @@ function errorState(msg) {
 }
 
 /* ---- Utils ---- */
+/* Extrait l'identifiant d'une vidéo YouTube depuis ses différentes formes d'URL :
+   youtube.com/watch?v=…, youtu.be/…, /shorts/…, /embed/…, /live/… */
+export function youtubeId(url) {
+  if (!url) return null;
+  try {
+    const u = new URL(url.trim());
+    const host = u.hostname.replace(/^(www\.|m\.|music\.)/, "");
+    let id = null;
+    if (host === "youtu.be") id = u.pathname.slice(1).split("/")[0];
+    else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+      id = u.searchParams.get("v");
+      if (!id) {
+        const m = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([^/?#]+)/);
+        if (m) id = m[1];
+      }
+    }
+    return id && /^[\w-]{11}$/.test(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
 export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }

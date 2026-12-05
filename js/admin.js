@@ -13,7 +13,7 @@ import {
   fetchSettings,
   saveSetting,
 } from "./supabase-client.js";
-import { esc } from "./public.js";
+import { esc, youtubeId } from "./public.js";
 
 const cfg = window.PORTFOLIO_CONFIG || {};
 const DEFAULT_BADGES = ["Autodidacte", "Applications web", "Sites sur mesure", "Outils métier", "Flutter / Mobile"];
@@ -239,6 +239,7 @@ function openModal(project) {
   f.dataset.id = project?.id || "";
   $("f-title").value = p.title || "";
   $("f-category").value = p.category || "";
+  closeCombo();
   $("f-description").value = p.description || "";
   $("f-tags").value = (p.tags || []).join(", ");
   $("f-image").value = p.image_url || "";
@@ -250,8 +251,23 @@ function openModal(project) {
   $("f-long").value = p.long_description || "";
   $("f-download").value = p.download_url || "";
   $("f-download-label").value = p.download_label || "";
+  $("f-video").value = p.video_url || "";
+  renderVideoPreview();
   gallery = [...(p.gallery || [])];
   renderGalleryEdit();
+  autosizeAll(overlay);
+  overlay.querySelector(".modal-body").scrollTop = 0;
+}
+
+/* ---------- Vidéo YouTube : aperçu de la miniature ---------- */
+function renderVideoPreview() {
+  const url = $("f-video").value.trim();
+  const box = $("video-preview");
+  if (!url) { box.innerHTML = ""; return; }
+  const id = youtubeId(url);
+  box.innerHTML = id
+    ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="Aperçu de la vidéo" style="margin-top:10px;border-radius:10px;max-height:140px">`
+    : `<div class="hint" style="color:var(--danger)">Lien YouTube non reconnu.</div>`;
 }
 
 /* ---------- Galerie (page dédiée) ---------- */
@@ -328,6 +344,12 @@ async function handleUpload(e) {
 
 async function handleSubmit(e) {
   e.preventDefault();
+  const videoUrl = $("f-video").value.trim();
+  if (videoUrl && !youtubeId(videoUrl)) {
+    toast("Le lien de la vidéo n'est pas un lien YouTube valide", "error");
+    $("f-video").focus();
+    return;
+  }
   const btn = $("save-btn");
   btn.disabled = true;
   btn.textContent = "Enregistrement…";
@@ -347,6 +369,7 @@ async function handleSubmit(e) {
     gallery: [...gallery],
     download_url: $("f-download").value.trim(),
     download_label: $("f-download-label").value.trim(),
+    video_url: videoUrl,
   };
   try {
     await saveProject(project);
@@ -395,6 +418,7 @@ async function openContentModal() {
   $("c-facts").innerHTML = "";
   if (facts.length) facts.forEach(addFactRow);
   else addFactRow();
+  autosizeAll(overlay);
 }
 
 function addFactRow(fact = {}) {
@@ -443,6 +467,111 @@ async function handleContentSubmit(e) {
   }
 }
 
+/* ---------- Liste déroulante des catégories ----------
+   Propose les catégories de base + celles déjà utilisées par vos projets.
+   La flèche affiche toujours toute la liste ; la saisie la filtre.
+   On peut toujours taper une catégorie nouvelle. */
+const BASE_CATEGORIES = ["Application", "Site web", "Outil", "Jeu"];
+let comboActive = -1;
+
+function categoryList() {
+  const all = [...BASE_CATEGORIES, ...projects.map((p) => p.category)]
+    .map((c) => (c || "").trim())
+    .filter(Boolean);
+  // Dédoublonne sans tenir compte des majuscules
+  const seen = new Map();
+  all.forEach((c) => { if (!seen.has(c.toLowerCase())) seen.set(c.toLowerCase(), c); });
+  return [...seen.values()].sort((a, b) => a.localeCompare(b, "fr"));
+}
+
+function openCombo(showAll) {
+  const input = $("f-category");
+  const menu = $("cat-menu");
+  const q = input.value.trim().toLowerCase();
+  const items = categoryList().filter((c) => showAll || !q || c.toLowerCase().includes(q));
+  if (!items.length) return closeCombo();
+  const current = input.value.trim().toLowerCase();
+  comboActive = -1;
+  menu.innerHTML = items
+    .map((c) => `<li role="option" class="combo-option${c.toLowerCase() === current ? " selected" : ""}" data-value="${esc(c)}">${esc(c)}</li>`)
+    .join("");
+  menu.hidden = false;
+  input.setAttribute("aria-expanded", "true");
+  $("cat-combo").classList.add("open");
+}
+
+function closeCombo() {
+  $("cat-menu").hidden = true;
+  $("f-category").setAttribute("aria-expanded", "false");
+  $("cat-combo").classList.remove("open");
+  comboActive = -1;
+}
+
+function pickCategory(value) {
+  $("f-category").value = value;
+  closeCombo();
+  $("f-category").focus();
+}
+
+function moveComboActive(step) {
+  const opts = [...$("cat-menu").querySelectorAll(".combo-option")];
+  if (!opts.length) return;
+  comboActive = (comboActive + step + opts.length) % opts.length;
+  opts.forEach((o, i) => o.classList.toggle("active", i === comboActive));
+  opts[comboActive].scrollIntoView({ block: "nearest" });
+}
+
+function setupCategoryCombo() {
+  const input = $("f-category");
+  const menu = $("cat-menu");
+
+  $("cat-toggle").addEventListener("mousedown", (e) => e.preventDefault()); // garde le focus
+  $("cat-toggle").addEventListener("click", () => {
+    if (menu.hidden) { openCombo(true); input.focus(); }
+    else closeCombo();
+  });
+  input.addEventListener("input", () => openCombo(false));
+  input.addEventListener("blur", () => setTimeout(closeCombo, 120));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (menu.hidden) openCombo(true);
+      else moveComboActive(1);
+    } else if (e.key === "ArrowUp" && !menu.hidden) {
+      e.preventDefault();
+      moveComboActive(-1);
+    } else if (e.key === "Enter" && !menu.hidden && comboActive >= 0) {
+      e.preventDefault(); // ne soumet pas le formulaire
+      pickCategory(menu.querySelectorAll(".combo-option")[comboActive].dataset.value);
+    } else if (e.key === "Escape" && !menu.hidden) {
+      e.stopPropagation();
+      closeCombo();
+    }
+  });
+  menu.addEventListener("mousedown", (e) => {
+    const opt = e.target.closest(".combo-option");
+    if (!opt) return;
+    e.preventDefault();
+    pickCategory(opt.dataset.value);
+  });
+}
+
+/* ---------- Zones de texte auto-ajustées ----------
+   La hauteur suit le contenu : à l'ouverture d'une modale (texte déjà rempli)
+   et pendant la saisie. La hauteur minimale reste celle définie en CSS. */
+function autosize(el) {
+  if (!el || el.tagName !== "TEXTAREA") return;
+  const cs = getComputedStyle(el);
+  const borders = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+  el.style.height = "auto";
+  el.style.height = `${el.scrollHeight + borders}px`;
+}
+function autosizeAll(root = document) {
+  root.querySelectorAll("textarea").forEach(autosize);
+}
+document.addEventListener("input", (e) => autosize(e.target));
+window.addEventListener("resize", () => autosizeAll());
+
 /* ---------- Toast ---------- */
 function toast(msg, type = "") {
   const stack = $("toasts");
@@ -465,6 +594,8 @@ if (isConfigured) {
   $("f-file").addEventListener("change", handleUpload);
   $("gallery-btn").addEventListener("click", () => $("f-gallery-file").click());
   $("f-gallery-file").addEventListener("change", handleGalleryUpload);
+  $("f-video").addEventListener("input", renderVideoPreview);
+  setupCategoryCombo();
   $("download-btn").addEventListener("click", () => $("f-download-file").click());
   $("f-download-file").addEventListener("change", handleDownloadUpload);
 

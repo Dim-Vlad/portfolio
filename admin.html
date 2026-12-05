@@ -54,89 +54,131 @@
 
   <!-- Modale -->
   <div class="modal-overlay" id="modal">
-    <div class="modal">
+    <div class="modal modal-wide">
       <div class="modal-head">
         <h3 id="modal-title">Nouveau projet</h3>
         <button class="btn btn-icon btn-ghost" id="modal-close" aria-label="Fermer">✕</button>
       </div>
       <form id="project-form">
         <div class="modal-body">
-          <div class="field">
-            <label for="f-title">Titre *</label>
-            <input id="f-title" required />
-          </div>
-          <div class="field-row">
+          <!-- 1. Carte du projet -->
+          <section class="form-section">
+            <header class="form-section-head">
+              <span class="fs-ico">🗂️</span>
+              <div><h4>Carte du projet</h4><p>Ce qui s'affiche dans la grille du portfolio.</p></div>
+            </header>
             <div class="field">
-              <label for="f-category">Catégorie</label>
-              <input id="f-category" list="cat-list" placeholder="Application, Site web…" />
-              <datalist id="cat-list">
-                <option value="Application"></option>
-                <option value="Site web"></option>
-                <option value="Outil"></option>
-                <option value="Jeu"></option>
-              </datalist>
+              <label for="f-title">Titre *</label>
+              <input id="f-title" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-category">Catégorie</label>
+                <div class="combo" id="cat-combo">
+                  <input id="f-category" autocomplete="off" placeholder="Application, Site web…"
+                    role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cat-menu" />
+                  <button type="button" class="combo-toggle" id="cat-toggle" tabindex="-1" aria-label="Afficher les catégories">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <ul class="combo-menu" id="cat-menu" role="listbox" hidden></ul>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-order">Ordre d'affichage</label>
+                <input id="f-order" type="number" value="0" />
+              </div>
             </div>
             <div class="field">
-              <label for="f-order">Ordre d'affichage</label>
-              <input id="f-order" type="number" value="0" />
-            </div>
-          </div>
-          <div class="field">
-            <label for="f-description">Description</label>
-            <textarea id="f-description" placeholder="En quelques phrases, de quoi s'agit-il ?"></textarea>
-          </div>
-          <div class="field">
-            <label for="f-tags">Technologies (séparées par des virgules)</label>
-            <input id="f-tags" placeholder="React, Supabase, PHP…" />
-          </div>
-          <div class="field">
-            <label>Image de couverture</label>
-            <button type="button" class="btn btn-ghost" id="upload-btn">Téléverser une image</button>
-            <input type="file" id="f-file" accept="image/*" hidden />
-            <input id="f-image" placeholder="…ou collez une URL d'image" style="margin-top:10px" />
-            <div id="img-preview"></div>
-            <div class="hint">Formats conseillés : JPG/PNG/WebP, ratio 16:9.</div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="f-live">Lien du projet (en ligne)</label>
-              <input id="f-live" type="url" placeholder="https://…" />
+              <label for="f-description">Description courte</label>
+              <textarea id="f-description" placeholder="En quelques phrases, de quoi s'agit-il ?"></textarea>
             </div>
             <div class="field">
-              <label for="f-repo">Lien du code (repo)</label>
-              <input id="f-repo" type="url" placeholder="https://github.com/…" />
+              <label for="f-tags">Technologies (séparées par des virgules)</label>
+              <input id="f-tags" placeholder="React, Supabase, PHP…" />
             </div>
-          </div>
+            <div class="field check">
+              <input type="checkbox" id="f-featured" />
+              <label for="f-featured" style="margin:0">Mettre à la une (badge ★)</label>
+            </div>
+          </section>
 
-          <div class="contact-divider" style="margin:26px 0 16px">Page dédiée du projet</div>
-          <div class="field">
-            <label for="f-long">Description détaillée</label>
-            <textarea id="f-long" style="min-height:150px" placeholder="Fonctionnalités, contexte, technologies… (laissez une ligne vide entre deux paragraphes)"></textarea>
-            <div class="hint">Affichée sur la page du projet. Si vide, la description courte est utilisée.</div>
-          </div>
-          <div class="field">
-            <label>Captures d'écran (galerie)</label>
-            <button type="button" class="btn btn-ghost" id="gallery-btn">Ajouter des images</button>
-            <input type="file" id="f-gallery-file" accept="image/*" multiple hidden />
-            <div class="gallery-edit" id="gallery-edit"></div>
-            <div class="hint">Vous pouvez en sélectionner plusieurs à la fois. L'image de couverture apparaît en premier.</div>
-          </div>
-          <div class="field">
-            <label>Fichier à télécharger (.exe, .zip, .msi…)</label>
-            <button type="button" class="btn btn-ghost" id="download-btn">Téléverser un fichier</button>
-            <input type="file" id="f-download-file" hidden />
-            <input id="f-download" placeholder="…ou collez un lien (ex. release GitHub)" style="margin-top:10px" />
-            <div class="hint">Limite Supabase gratuit : 50 Mo par fichier. Au-delà, utilisez un lien (GitHub Releases, Google Drive…).</div>
-          </div>
-          <div class="field">
-            <label for="f-download-label">Texte du bouton de téléchargement</label>
-            <input id="f-download-label" placeholder="Télécharger pour Windows (v1.0)" />
-          </div>
+          <!-- 2. Image de couverture -->
+          <section class="form-section">
+            <header class="form-section-head">
+              <span class="fs-ico">🖼️</span>
+              <div><h4>Image de couverture</h4><p>Visuel de la carte et première image de la page projet.</p></div>
+            </header>
+            <div class="field">
+              <button type="button" class="btn btn-ghost" id="upload-btn">Téléverser une image</button>
+              <input type="file" id="f-file" accept="image/*" hidden />
+              <input id="f-image" placeholder="…ou collez une URL d'image" aria-label="URL de l'image de couverture" style="margin-top:10px" />
+              <div id="img-preview"></div>
+              <div class="hint">Formats conseillés : JPG/PNG/WebP, ratio 16:9.</div>
+            </div>
+          </section>
 
-          <div class="field check">
-            <input type="checkbox" id="f-featured" />
-            <label for="f-featured" style="margin:0">Mettre à la une (badge ★)</label>
-          </div>
+          <!-- 3. Page projet : présentation -->
+          <section class="form-section">
+            <header class="form-section-head">
+              <span class="fs-ico">📝</span>
+              <div><h4>Page projet — Présentation</h4><p>Le texte détaillé de la page dédiée.</p></div>
+            </header>
+            <div class="field">
+              <label for="f-long">Description détaillée</label>
+              <textarea id="f-long" style="min-height:150px" placeholder="Fonctionnalités, contexte, technologies… (laissez une ligne vide entre deux paragraphes)"></textarea>
+              <div class="hint">Si vide, la description courte est utilisée.</div>
+            </div>
+          </section>
+
+          <!-- 4. Page projet : médias -->
+          <section class="form-section">
+            <header class="form-section-head">
+              <span class="fs-ico">🎬</span>
+              <div><h4>Page projet — Médias</h4><p>Captures d'écran et vidéo de démonstration.</p></div>
+            </header>
+            <div class="field">
+              <label>Captures d'écran (galerie)</label>
+              <button type="button" class="btn btn-ghost" id="gallery-btn">Ajouter des images</button>
+              <input type="file" id="f-gallery-file" accept="image/*" multiple hidden />
+              <div class="gallery-edit" id="gallery-edit"></div>
+              <div class="hint">Vous pouvez en sélectionner plusieurs à la fois. L'image de couverture apparaît en premier.</div>
+            </div>
+            <div class="field">
+              <label for="f-video">Vidéo YouTube</label>
+              <input id="f-video" type="url" placeholder="https://www.youtube.com/watch?v=…" />
+              <div id="video-preview"></div>
+              <div class="hint">Lien de la vidéo (watch, youtu.be ou shorts).</div>
+            </div>
+          </section>
+
+          <!-- 5. Page projet : téléchargement & liens -->
+          <section class="form-section">
+            <header class="form-section-head">
+              <span class="fs-ico">⬇️</span>
+              <div><h4>Page projet — Téléchargement &amp; liens</h4><p>Fichier à télécharger et liens externes.</p></div>
+            </header>
+            <div class="field">
+              <label>Fichier à télécharger (.exe, .zip, .msi…)</label>
+              <button type="button" class="btn btn-ghost" id="download-btn">Téléverser un fichier</button>
+              <input type="file" id="f-download-file" hidden />
+              <input id="f-download" placeholder="…ou collez un lien (ex. release GitHub)" aria-label="Lien du fichier à télécharger" style="margin-top:10px" />
+              <div class="hint">Limite Supabase gratuit : 50 Mo par fichier. Au-delà, utilisez un lien (GitHub Releases, Google Drive…).</div>
+            </div>
+            <div class="field">
+              <label for="f-download-label">Texte du bouton de téléchargement</label>
+              <input id="f-download-label" placeholder="Télécharger pour Windows (v1.0)" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-live">Lien du projet (en ligne)</label>
+                <input id="f-live" type="url" placeholder="https://…" />
+              </div>
+              <div class="field">
+                <label for="f-repo">Lien du code (repo)</label>
+                <input id="f-repo" type="url" placeholder="https://github.com/…" />
+              </div>
+            </div>
+          </section>
         </div>
         <div class="modal-foot">
           <button type="button" class="btn btn-ghost" id="modal-cancel">Annuler</button>
