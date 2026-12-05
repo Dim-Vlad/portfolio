@@ -10,3 +10,6 @@ desktop.ini
 # Dépendances / divers (non utilisés ici, par sécurité)
 node_modules/
 *.log
+
+.supabase/
+supabase/
