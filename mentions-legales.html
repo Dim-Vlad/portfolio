@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentions légales et confidentialité — DG-Dev</title>
+  <meta name="description" content="Mentions légales et politique de confidentialité du site dg-dev.pro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
+  <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img class="logo" src="img/dg-dev-icon.svg" alt="DG-Dev" width="46" height="46" />
+        <span class="full">Dimitri Garrigues</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="index.html">← Retour au site</a>
+        <a class="btn btn-primary" href="index.html#devis">Demander un devis</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu d'origine : remplacé par celui enregistré dans l'espace privé.
+       Les <mark> sont les informations à compléter. -->
+  <main class="container legal project-body" id="legal-content">
+    <h1 id="mentions">Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p>
+      Dimitri Garrigues, entrepreneur individuel (EI), sous le nom commercial DG-Dev<br>
+      Adresse : <mark>[À COMPLÉTER : adresse de l'entreprise]</mark><br>
+      SIRET : <mark>[À COMPLÉTER : numéro SIRET]</mark><br>
+      TVA non applicable, art. 293 B du CGI<br>
+      Téléphone : <a href="tel:+33603891971">06 03 89 19 71</a><br>
+      Email : <a href="mailto:contact@dg-dev.pro">contact@dg-dev.pro</a>
+    </p>
+    <p>Directeur de la publication : Dimitri Garrigues.</p>
+
+    <h2>Hébergement</h2>
+    <p>
+      OVH SAS, 2 rue Kellermann, 59100 Roubaix, France<br>
+      Téléphone : 1007 — <a href="https://www.ovhcloud.com">www.ovhcloud.com</a>
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Sauf indication contraire, les textes, images, logos et éléments graphiques de ce site appartiennent à Dimitri Garrigues. Leur reproduction nécessite son accord préalable. Les marques et logos des projets présentés appartiennent à leurs propriétaires respectifs.</p>
+
+    <h2>Médiation de la consommation</h2>
+    <p>Si vous êtes un particulier, en cas de litige qui n'a pas pu être résolu directement avec moi, vous pouvez recourir gratuitement au médiateur suivant : <mark>[À COMPLÉTER : nom, adresse et site du médiateur]</mark>.</p>
+
+    <h1 id="confidentialite">Politique de confidentialité</h1>
+    <p>Le responsable du traitement de vos données est Dimitri Garrigues, dont les coordonnées figurent ci-dessus.</p>
+
+    <h2>Demandes de devis</h2>
+    <p>Le formulaire recueille votre nom, votre email, votre type de structure, votre projet et votre message, qui sont nécessaires pour vous répondre. Le téléphone, le budget et le délai sont facultatifs.</p>
+    <p>Ces données servent uniquement à traiter votre demande, sur la base de votre consentement. Elles me sont transmises par email, via OVH, et ne sont ni vendues ni utilisées pour de la publicité. Vous pouvez retirer votre consentement à tout moment en m'écrivant.</p>
+    <p>Elles sont supprimées au plus tard 3 ans après notre dernier échange. Si vous devenez client, les documents comptables sont conservés 10 ans, comme la loi l'exige.</p>
+
+    <h2>Cookies et services externes</h2>
+    <p>Ce site n'utilise ni cookie publicitaire ni outil de mesure d'audience. Il fait appel à des services externes qui reçoivent des données techniques, dont votre adresse IP, pour fonctionner :</p>
+    <ul>
+      <li><strong>Supabase</strong> : contenu du portfolio et images des projets ;</li>
+      <li><strong>jsDelivr</strong> : chargement d'une bibliothèque JavaScript ;</li>
+      <li><strong>Google Fonts</strong> : polices de caractères ;</li>
+      <li><strong>YouTube</strong> : vidéos de certaines pages projet, en mode de confidentialité avancée. YouTube peut déposer des traceurs si vous lancez la lecture.</li>
+    </ul>
+    <p>Certains de ces prestataires peuvent traiter ces données hors de l'Union européenne, notamment aux États-Unis. L'hébergeur OVH conserve aussi des journaux de connexion à des fins de sécurité.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation de leur traitement, et vous opposer à celui-ci, en écrivant à <a href="mailto:contact@dg-dev.pro">contact@dg-dev.pro</a>. Vous pouvez aussi adresser une réclamation à la CNIL sur <a href="https://www.cnil.fr">www.cnil.fr</a>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© <span id="year"></span> DG-Dev / Dimitri Garrigues — Tous droits réservés.</div>
+      <div class="footer-links"><a href="index.html">Portfolio</a></div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script type="module" src="js/legal.js?v=2"></script>
+</body>
+</html>

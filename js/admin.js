@@ -13,7 +13,8 @@ import {
   fetchSettings,
   saveSetting,
 } from "./supabase-client.js";
-import { esc, youtubeId } from "./public.js";
+import { esc, youtubeId } from "./public.js?v=2";
+import { setupSiteEditors } from "./admin-content.js";
 
 const cfg = window.PORTFOLIO_CONFIG || {};
 const DEFAULT_BADGES = ["Autodidacte", "Applications web", "Sites sur mesure", "Outils métier", "Flutter / Mobile"];
@@ -399,13 +400,15 @@ async function confirmDelete(id) {
 /* ---------- Éditeur Présentation & parcours ---------- */
 async function openContentModal() {
   const overlay = $("content-modal");
-  overlay.classList.add("open");
-  let settings = {};
+  let settings;
   try {
     settings = await fetchSettings();
   } catch (e) {
+    // On n'ouvre pas : enregistrer écraserait le contenu en ligne
     toast(e.message || "Impossible de charger les contenus", "error");
+    return;
   }
+  overlay.classList.add("open");
   const about = settings.about || {};
   const parcours = settings.parcours || {};
 
@@ -606,6 +609,9 @@ if (isConfigured) {
   $("content-modal").addEventListener("click", (e) => { if (e.target === $("content-modal")) closeContentModal(); });
   $("c-add-fact").addEventListener("click", () => addFactRow());
   $("content-form").addEventListener("submit", handleContentSubmit);
+
+  // Autres contenus : accueil, sections, tarifs, contact, mentions légales
+  setupSiteEditors({ toast, autosize: autosizeAll });
 
   initAuth();
 }

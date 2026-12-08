@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
   <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
@@ -32,13 +32,38 @@
 
     <!-- Vue tableau de bord -->
     <section id="dash-view" style="display:none; padding: 36px 0 60px;">
-      <!-- Présentation & parcours -->
-      <div class="about-card" style="margin-bottom:34px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <!-- Contenu du site -->
+      <div class="section-head">
         <div>
-          <h3 style="margin:0 0 4px">Présentation &amp; parcours</h3>
-          <p style="margin:0;color:var(--text-dim);font-size:.9rem">Modifiez le texte « À propos », vos compétences et votre parcours.</p>
+          <h2>Contenu du site</h2>
+          <p>Choisissez ce que vous voulez modifier.</p>
         </div>
-        <button class="btn btn-ghost" id="edit-content-btn" style="width:auto;margin:0">✎ Modifier</button>
+      </div>
+      <div class="editor-grid">
+        <button type="button" class="editor-card" data-editor="hero">
+          <span class="fs-ico">🏠</span>
+          <span><strong>Accueil</strong><small>Disponibilité, accroche, boutons et chiffres</small></span>
+        </button>
+        <button type="button" class="editor-card" id="edit-content-btn">
+          <span class="fs-ico">🙂</span>
+          <span><strong>Présentation &amp; parcours</strong><small>Texte « À propos », compétences, parcours</small></span>
+        </button>
+        <button type="button" class="editor-card" data-editor="sections">
+          <span class="fs-ico">🔤</span>
+          <span><strong>Titres et photo</strong><small>Titres des sections et photo de présentation</small></span>
+        </button>
+        <button type="button" class="editor-card" data-editor="tarifs">
+          <span class="fs-ico">💶</span>
+          <span><strong>Tarifs</strong><small>Catégories, formules, prix et notes</small></span>
+        </button>
+        <button type="button" class="editor-card" data-editor="contact">
+          <span class="fs-ico">📇</span>
+          <span><strong>Contact et réseaux</strong><small>Email, téléphone, liens</small></span>
+        </button>
+        <button type="button" class="editor-card" data-editor="legal">
+          <span class="fs-ico">⚖️</span>
+          <span><strong>Mentions légales</strong><small>Mentions et confidentialité</small></span>
+        </button>
       </div>
 
       <div class="section-head">
@@ -221,6 +246,23 @@
     </div>
   </div>
 
+  <!-- Modale : contenus du site (remplie par js/admin-content.js) -->
+  <div class="modal-overlay" id="site-modal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h3 id="site-title"></h3>
+        <button class="btn btn-icon btn-ghost" id="site-close" aria-label="Fermer">✕</button>
+      </div>
+      <form id="site-form" novalidate>
+        <div class="modal-body" id="site-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-ghost" id="site-cancel">Annuler</button>
+          <button type="submit" class="btn btn-primary" id="site-save">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast-stack" id="toasts"></div>
 
   <script>
@@ -232,8 +274,8 @@
     });
     obs.observe(document.getElementById("dash-view"), { attributes: true, attributeFilter: ["style"] });
   </script>
-  <script src="js/config.js"></script>
-  <script src="js/data.js"></script>
-  <script type="module" src="js/admin.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script type="module" src="js/admin.js?v=2"></script>
 </body>
 </html>

@@ -8,14 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
   <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
 <body>
   <!-- Header -->
-  <header class="site-header">
-    <div class="container nav">
+  <header class="site-header nav-intro">
+    <div class="container nav nav-main">
       <a href="index.html" class="brand">
         <img class="logo" id="brand-logo" src="img/dg-dev-icon.svg" alt="DG-Dev" width="46" height="46" />
         <span class="full" id="brand-name">Dimitri Garrigues</span>
@@ -23,26 +23,27 @@
       <div class="nav-actions">
         <a class="btn btn-ghost" href="#apropos">À propos</a>
         <a class="btn btn-ghost" href="#projets">Projets</a>
+        <a class="btn btn-ghost" href="#tarifs">Tarifs</a>
         <button class="btn btn-primary js-contact" type="button">Me contacter</button>
       </div>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero nav-arrive">
     <div class="container">
-      <span class="hero-eyebrow"><span class="dot"></span> Disponible pour de nouveaux projets</span>
-      <h1>Bonjour, je suis <span class="grad" id="owner-name">Dimitri Garrigues</span></h1>
+      <span class="hero-eyebrow" id="hero-available"><span class="dot"></span> <span id="hero-available-text">Disponible pour de nouveaux projets</span></span>
+      <h1><span id="hero-hello">Bonjour, je suis</span> <span class="grad" id="owner-name">Dimitri Garrigues</span></h1>
       <p class="lead" id="owner-tagline">Je conçois des applications et des sites sur mesure.</p>
       <p class="lead" id="owner-role" style="font-weight:600;color:var(--text)"></p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#projets">Découvrir mes projets</a>
-        <button class="btn btn-ghost js-contact" type="button">Me contacter</button>
+        <a class="btn btn-primary" id="hero-cta-1" href="#devis">Demander un devis</a>
+        <a class="btn btn-ghost" id="hero-cta-2" href="#projets">Découvrir mes projets</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><div class="num" id="stat-projects">—</div><div class="label">Projets réalisés</div></div>
-        <div class="stat"><div class="num" id="stat-cats">—</div><div class="label">Domaines</div></div>
-        <div class="stat"><div class="num">100%</div><div class="label">Sur mesure</div></div>
+        <div class="stat"><div class="num" id="stat-projects">—</div><div class="label" id="stat-projects-label">Projets réalisés</div></div>
+        <div class="stat"><div class="num" id="stat-cats">—</div><div class="label" id="stat-cats-label">Domaines</div></div>
+        <div class="stat"><div class="num" id="stat-free">100%</div><div class="label" id="stat-free-label">Sur mesure</div></div>
       </div>
     </div>
   </section>
@@ -70,9 +71,6 @@
 
   <!-- Projets -->
   <section id="projets" class="container">
-    <div id="demo-banner" class="banner" style="display:none">
-      🎭 <strong>Mode démo</strong> — Supabase n'est pas encore configuré. Les projets ci-dessous proviennent du contenu par défaut. Renseignez vos clés dans <code>js/config.js</code> pour activer la connexion et l'ajout en ligne.
-    </div>
     <div class="section-head">
       <div>
         <h2>Mes réalisations</h2>
@@ -89,12 +87,227 @@
     <div class="grid" id="grid"></div>
   </section>
 
+  <!-- Tarifs -->
+  <section id="tarifs" class="container offer">
+    <div class="section-head">
+      <div>
+        <h2>Tarifs</h2>
+        <p>Des formules claires, sans surprise. Chaque projet commence par un échange gratuit et un devis détaillé, adapté à votre besoin.</p>
+      </div>
+    </div>
+
+    <!-- Contenu d'origine : remplacé par celui enregistré dans l'espace privé -->
+    <div id="tarifs-content">
+    <h3 class="offer-sub">Création de site</h3>
+    <div class="price-grid">
+      <article class="price-card">
+        <h4>Essentiel</h4>
+        <p class="price-for">Pour être présent en ligne rapidement</p>
+        <p class="price-amount">350 €</p>
+        <ul>
+          <li>1 page de présentation</li>
+          <li>Formulaire de contact</li>
+          <li>Adapté au mobile</li>
+          <li>Mentions légales</li>
+        </ul>
+        <a class="btn btn-ghost" href="#devis" data-projet="Essentiel">Demander un devis</a>
+      </article>
+
+      <article class="price-card is-star">
+        <span class="price-badge">Recommandé</span>
+        <h4>Vitrine</h4>
+        <p class="price-for">Commerçants, artisans, indépendants</p>
+        <p class="price-amount">750 €</p>
+        <ul>
+          <li>Jusqu'à 5 pages</li>
+          <li>Référencement local de base</li>
+          <li>Fiche Google Business</li>
+          <li>Prise en main incluse</li>
+        </ul>
+        <a class="btn btn-primary" href="#devis" data-projet="Vitrine">Demander un devis</a>
+      </article>
+
+      <article class="price-card">
+        <h4>Association / club</h4>
+        <p class="price-for">Clubs sportifs, associations</p>
+        <p class="price-amount">850 €</p>
+        <ul>
+          <li>Actualités et calendrier</li>
+          <li>Équipes, partenaires, galerie</li>
+          <li>Mise à jour facile par les bénévoles</li>
+          <li>−15 % pour les associations loi 1901</li>
+        </ul>
+        <a class="btn btn-ghost" href="#devis" data-projet="Association / club">Demander un devis</a>
+      </article>
+
+      <article class="price-card">
+        <h4>Pro</h4>
+        <p class="price-for">Pour développer votre activité</p>
+        <p class="price-amount">1 200 €</p>
+        <ul>
+          <li>Jusqu'à 10 pages</li>
+          <li>Blog ou actualités</li>
+          <li>Référencement soigné</li>
+          <li>Statistiques de visite</li>
+        </ul>
+        <a class="btn btn-ghost" href="#devis" data-projet="Pro">Demander un devis</a>
+      </article>
+    </div>
+
+    <p class="price-notes">
+      Aussi disponibles : <strong>Boutique en ligne</strong> à partir de 1 500 € · <strong>Refonte</strong> à partir de 600 € ·
+      options (page supplémentaire 80 €, module d'inscriptions ou billetterie 300 €, logo 150 €…).
+    </p>
+
+    <h3 class="offer-sub">Abonnements mensuels</h3>
+    <div class="price-grid">
+      <article class="price-card">
+        <h4>Entretien</h4>
+        <p class="price-for">Un site toujours à jour et sécurisé</p>
+        <p class="price-amount">25 € <small>/ mois</small></p>
+        <ul>
+          <li>Mises à jour et sécurité</li>
+          <li>Sauvegardes hebdomadaires</li>
+          <li>Surveillance du site</li>
+          <li>Rapport mensuel</li>
+        </ul>
+        <a class="btn btn-ghost" href="#devis" data-projet="Abonnement Entretien">Choisir</a>
+      </article>
+
+      <article class="price-card is-star">
+        <span class="price-badge">Recommandé</span>
+        <h4>Gestion</h4>
+        <p class="price-for">Je m'occupe de votre site pour vous</p>
+        <p class="price-amount">59 € <small>/ mois</small></p>
+        <ul>
+          <li>Tout l'abonnement Entretien</li>
+          <li>1 h de modifications par mois</li>
+          <li>Textes, photos, actualités</li>
+          <li>Assistance prioritaire</li>
+        </ul>
+        <a class="btn btn-primary" href="#devis" data-projet="Abonnement Gestion">Choisir</a>
+      </article>
+
+      <article class="price-card">
+        <h4>Gestion +</h4>
+        <p class="price-for">Pour un site qui vit chaque semaine</p>
+        <p class="price-amount">99 € <small>/ mois</small></p>
+        <ul>
+          <li>Tout l'abonnement Gestion</li>
+          <li>2 h de modifications par mois</li>
+          <li>Mise à jour de la fiche Google</li>
+          <li>Bilan trimestriel</li>
+        </ul>
+        <a class="btn btn-ghost" href="#devis" data-projet="Abonnement Gestion +">Choisir</a>
+      </article>
+    </div>
+
+    <p class="price-notes">
+      Premier mois d'abonnement offert avec toute création de site. Engagement de 12 mois, ou 2 mois offerts en paiement annuel.<br>
+      Acompte de 30 % à la commande, solde à la mise en ligne. TVA non applicable, art. 293 B du CGI.
+    </p>
+    </div>
+  </section>
+
+  <!-- Demande de devis -->
+  <section id="devis" class="container offer">
+    <div class="section-head">
+      <div>
+        <h2>Demande de devis</h2>
+        <p>Décrivez votre projet en quelques mots : je vous réponds sous 24 h pour en discuter, gratuitement et sans engagement.</p>
+      </div>
+    </div>
+
+    <form id="devis-form" class="devis-form" action="devis.php" method="post">
+      <div class="field">
+        <label for="devis-nom">Nom et prénom <span class="req">*</span></label>
+        <input id="devis-nom" name="nom" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="devis-email">Email <span class="req">*</span></label>
+        <input id="devis-email" name="email" type="email" autocomplete="email" required maxlength="150">
+      </div>
+      <div class="field">
+        <label for="devis-tel">Téléphone</label>
+        <input id="devis-tel" name="telephone" type="tel" autocomplete="tel" maxlength="30">
+      </div>
+      <div class="field">
+        <label for="devis-structure">Vous êtes <span class="req">*</span></label>
+        <select id="devis-structure" name="structure" required>
+          <option value="">Choisir…</option>
+          <option>Association ou club</option>
+          <option>Commerçant ou artisan</option>
+          <option>Indépendant ou profession libérale</option>
+          <option>Entreprise</option>
+          <option>Particulier</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="devis-projet">Votre projet <span class="req">*</span></label>
+        <select id="devis-projet" name="projet" required>
+          <option value="">Choisir…</option>
+          <option>Essentiel</option>
+          <option>Vitrine</option>
+          <option>Association / club</option>
+          <option>Pro</option>
+          <option>Boutique en ligne</option>
+          <option>Refonte</option>
+          <option>Abonnement Entretien</option>
+          <option>Abonnement Gestion</option>
+          <option>Abonnement Gestion +</option>
+          <option>Autre / je ne sais pas encore</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="devis-budget">Budget envisagé</label>
+        <select id="devis-budget" name="budget">
+          <option value="">Je ne sais pas encore</option>
+          <option>Moins de 500 €</option>
+          <option>500 à 1 000 €</option>
+          <option>1 000 à 2 000 €</option>
+          <option>Plus de 2 000 €</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="devis-delai">Pour quand ?</label>
+        <select id="devis-delai" name="delai">
+          <option value="">Pas de date précise</option>
+          <option>Dès que possible</option>
+          <option>Dans le mois</option>
+          <option>Dans 2 à 3 mois</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="devis-message">Votre projet en quelques mots <span class="req">*</span></label>
+        <textarea id="devis-message" name="message" required maxlength="3000"
+          placeholder="Votre activité, ce que vous attendez du site, un site existant ou un exemple que vous aimez…"></textarea>
+      </div>
+
+      <!-- Piège anti-robots : champ invisible, doit rester vide -->
+      <div class="devis-hp" aria-hidden="true">
+        <label for="devis-site">Ne pas remplir</label>
+        <input id="devis-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="devis-consent">
+        <input type="checkbox" name="consentement" value="oui" required>
+        <span>J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande. Elles ne sont ni revendues ni utilisées à d'autres fins. <a href="mentions-legales.html#confidentialite" target="_blank">Politique de confidentialité</a> <span class="req">*</span></span>
+      </label>
+
+      <div class="devis-actions">
+        <button class="btn btn-primary" type="submit">Envoyer ma demande</button>
+        <p id="devis-msg" class="devis-msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-row">
       <div>© <span id="year"></span> <span id="footer-name">DG-Dev / Dimitri Garrigues</span> — Tous droits réservés.</div>
       <div class="footer-links">
-        <a href="mailto:dimitrigarrigues@gmail.com">Contact</a>
+        <a href="mailto:contact@dg-dev.pro">Contact</a>
+        <a href="mentions-legales.html">Mentions légales</a>
         <a href="admin.html">Espace privé</a>
       </div>
     </div>
@@ -107,7 +320,7 @@
         <img class="contact-avatar" src="img/dg-dev-icon.svg" alt="DG-Dev" width="56" height="56" />
         <div class="who">
           <h3 id="contact-name">Dimitri Garrigues</h3>
-          <span id="contact-role">Développeur web autodidacte</span>
+          <span id="contact-role">Développeur web · Toulon</span>
         </div>
         <button class="btn btn-icon btn-ghost" id="contact-close" aria-label="Fermer" style="margin-left:auto">✕</button>
       </div>
@@ -116,8 +329,9 @@
         <div class="contact-divider">Mes réseaux</div>
         <div class="social-grid" id="contact-socials"><!-- injecté --></div>
       </div>
-      <div class="modal-foot" style="justify-content:center">
-        <a class="btn btn-primary" id="contact-vcard" href="#" target="_blank" rel="noopener">⬇ Télécharger ma carte de visite</a>
+      <div class="modal-foot contact-foot">
+        <a class="btn btn-primary js-contact-close" href="#devis">Demander un devis</a>
+        <a class="btn btn-ghost" id="contact-vcard" href="#" target="_blank" rel="noopener">⬇ Carte de visite</a>
       </div>
     </div>
   </div>
@@ -125,8 +339,10 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-  <script src="js/config.js"></script>
-  <script src="js/data.js"></script>
-  <script type="module" src="js/public.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script src="js/nav.js?v=2"></script>
+  <script src="js/devis.js?v=2"></script>
+  <script type="module" src="js/public.js?v=2"></script>
 </body>
 </html>

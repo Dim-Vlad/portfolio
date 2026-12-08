@@ -15,13 +15,20 @@ permettant d'**ajouter / modifier / supprimer** mes réalisations sans toucher a
 Portfolio/
 ├── index.html          → le portfolio public
 ├── projet.html         → page dédiée d'un projet (projet.html?id=…) : galerie, description, téléchargement
+├── mentions-legales.html → mentions légales et confidentialité
 ├── admin.html          → l'espace privé (connexion + gestion)
+├── devis.php          → envoi par mail des demandes de devis (hébergement PHP requis, ex. OVH)
 ├── css/style.css       → tout le design (clair/sombre, responsive)
 ├── js/
 │   ├── config.js       → ⚙️ vos clés Supabase + infos du hero (À REMPLIR)
 │   ├── data.js         → vos 9 projets (contenu de secours / mode démo)
 │   ├── supabase-client.js
+│   ├── nav.js          → effets de l'en-tête au défilement
+│   ├── devis.js        → formulaire de devis
 │   ├── public.js       → logique de la page publique
+│   ├── content.js      → contenus modifiables (accueil, tarifs, mentions légales…)
+│   ├── legal.js        → affichage des mentions légales
+│   ├── admin-content.js → éditeurs de contenu de l'espace privé
 │   └── admin.js        → logique de l'espace privé
 ├── supabase/schema.sql → à exécuter une fois dans Supabase
 └── README.md
@@ -79,7 +86,9 @@ Ouvrez simplement `index.html` dans votre navigateur.
 2. Connectez-vous avec l'email/mot de passe créés à l'étape 2.
 3. **+ Nouveau projet** pour ajouter une réalisation : titre, catégorie, description,
    technologies, image de couverture (téléversée ou via URL), liens, « à la une », ordre d'affichage.
-4. Les changements sont visibles **immédiatement** sur le portfolio public.
+4. **Contenu du site** : accueil, présentation, titres et photo, tarifs, contact, mentions légales.
+   Une fois enregistrés ici, les textes écrits dans les fichiers HTML ne servent plus que de secours.
+5. Les changements sont visibles **immédiatement** sur le portfolio public.
 
 ---
 

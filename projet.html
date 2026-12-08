@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=2" />
   <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
@@ -37,6 +37,7 @@
       <div>© <span id="year"></span> <span id="footer-name">Dimitri Garrigues</span> — Tous droits réservés.</div>
       <div class="footer-links">
         <a href="index.html">Portfolio</a>
+        <a href="mentions-legales.html">Mentions légales</a>
         <a href="admin.html">Espace privé</a>
       </div>
     </div>
@@ -58,7 +59,7 @@
         <img class="contact-avatar" src="img/dg-dev-icon.svg" alt="DG-Dev" width="56" height="56" />
         <div class="who">
           <h3 id="contact-name">Dimitri Garrigues</h3>
-          <span id="contact-role">Développeur web autodidacte</span>
+          <span id="contact-role">Développeur web · Toulon</span>
         </div>
         <button class="btn btn-icon btn-ghost" id="contact-close" aria-label="Fermer" style="margin-left:auto">✕</button>
       </div>
@@ -67,8 +68,9 @@
         <div class="contact-divider">Mes réseaux</div>
         <div class="social-grid" id="contact-socials"></div>
       </div>
-      <div class="modal-foot" style="justify-content:center">
-        <a class="btn btn-primary" id="contact-vcard" href="#" target="_blank" rel="noopener">⬇ Télécharger ma carte de visite</a>
+      <div class="modal-foot contact-foot">
+        <a class="btn btn-primary js-contact-close" href="index.html#devis">Demander un devis</a>
+        <a class="btn btn-ghost" id="contact-vcard" href="#" target="_blank" rel="noopener">⬇ Carte de visite</a>
       </div>
     </div>
   </div>
@@ -76,8 +78,8 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-  <script src="js/config.js"></script>
-  <script src="js/data.js"></script>
-  <script type="module" src="js/project.js"></script>
+  <script src="js/config.js?v=2"></script>
+  <script src="js/data.js?v=2"></script>
+  <script type="module" src="js/project.js?v=2"></script>
 </body>
 </html>

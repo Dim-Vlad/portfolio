@@ -14,7 +14,7 @@ window.PORTFOLIO_CONFIG = {
   // Infos affichées dans le hero (modifiables librement)
   OWNER_NAME: "Dimitri Garrigues",
   OWNER_BRAND: "DG-Dev",
-  OWNER_ROLE: "Développeur web autodidacte",
+  OWNER_ROLE: "Développeur web · Toulon",
   OWNER_TAGLINE:
     "Je conçois des applications et des sites sur mesure — du jeu navigateur à l'outil métier, en passant par les sites de clubs et les apps de gestion.",
   OWNER_LOCATION: "Toulon (83)",
@@ -33,7 +33,7 @@ window.PORTFOLIO_CONFIG = {
   ],
 
   // Coordonnées & réseaux (repris de votre carte de visite)
-  OWNER_EMAIL: "dimitrigarrigues@gmail.com",
+  OWNER_EMAIL: "contact@dg-dev.pro",
   OWNER_PHONE: "+33603891971",
   OWNER_PHONE_DISPLAY: "06 03 89 19 71",
   OWNER_LINKEDIN: "https://www.linkedin.com/in/dimitri-garrigues-4b76a317b/",

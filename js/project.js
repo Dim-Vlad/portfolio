@@ -2,17 +2,24 @@
    Page dédiée d'un projet : projet.html?id=<id>
    Galerie d'images, description détaillée, téléchargement
    ========================================================= */
-import { fetchProject } from "./supabase-client.js";
-import { esc, setupContact, youtubeId } from "./public.js";
+import { fetchProject, fetchSettings } from "./supabase-client.js";
+import { esc, renderContact, setupContact, youtubeId } from "./public.js?v=2";
+import { applyConfig } from "./content.js";
 
 const cfg = window.PORTFOLIO_CONFIG || {};
 const root = document.getElementById("project");
 
-if (cfg.OWNER_NAME) {
+function showName() {
+  if (!cfg.OWNER_NAME) return;
   document.getElementById("brand-name").textContent = cfg.OWNER_NAME;
   document.getElementById("footer-name").textContent = cfg.OWNER_NAME;
 }
+showName();
 setupContact();
+// Nom et coordonnées enregistrés dans l'espace privé
+fetchSettings()
+  .then((s) => { applyConfig(cfg, s); showName(); renderContact(); })
+  .catch((e) => console.warn("Settings indisponibles, repli sur la config locale.", e));
 load();
 
 async function load() {
