@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulaire de rétractation – DG-Dev</title>
+  <meta name="description" content="Formulaire de rétractation pour les clients particuliers de DG-Dev, développeur web et dépannage informatique à Toulon." />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="icon" type="image/svg+xml" href="dg-dev-icon.svg" />
+  <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img class="logo" src="img/dg-dev-icon.svg" alt="DG-Dev" width="46" height="46" />
+        <span class="full">Dimitri Garrigues</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="index.html">← Retour au site</a>
+        <a class="btn btn-primary" href="index.html#devis">Demander un devis</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container legal project-body" id="legal-content" data-legal="retractation">
+    <h1>Formulaire de rétractation</h1>
+    <p class="updated">Dernière mise à jour : 14 décembre 2026</p>
+    <p>Veuillez compléter et envoyer le présent formulaire uniquement si vous souhaitez vous rétracter du contrat. Vous disposez de 14 jours à compter de la signature du devis.</p>
+    <p><strong>À l'attention de :</strong> Dimitri Garrigues EI – DG-Dev, 305 avenue Général Henri José Gouraud, 83200 Toulon – <a href="mailto:contact@dg-dev.pro">contact@dg-dev.pro</a>.</p>
+    <h2>Informations sur le droit de rétractation</h2>
+    <p>Ce droit concerne uniquement les clients particuliers (consommateurs) dont le contrat a été conclu à distance ou hors établissement (article 11 des <a href="cgv.html">conditions générales de vente</a>).</p>
+    <ul>
+    <li><strong>Délai :</strong> vous avez le droit de vous rétracter du contrat sans donner de motif, dans un délai de 14 jours à compter du jour de la signature du devis.</li>
+    <li><strong>Comment faire :</strong> remplissez le formulaire ci-dessous, ou envoyez toute autre déclaration dénuée d'ambiguïté exprimant votre décision de vous rétracter, par courrier à l'adresse ci-dessus ou par email à contact@dg-dev.pro, avant la fin du délai.</li>
+    <li><strong>Remboursement :</strong> en cas de rétractation, nous vous remboursons tous les paiements reçus, au plus tard 14 jours après avoir été informés de votre décision, par le même moyen de paiement que celui utilisé, sauf accord contraire.</li>
+    <li><strong>Début des travaux avant la fin du délai :</strong> si vous nous avez demandé de commencer la prestation pendant le délai de rétractation, vous nous devrez un montant proportionnel au travail réalisé jusqu'à votre rétractation. Si la prestation a été entièrement réalisée avant la fin du délai, à votre demande expresse et après avoir reconnu perdre ainsi votre droit de rétractation, vous ne pouvez plus vous rétracter.</li>
+    </ul>
+  </main>
+
+  <!-- Formulaire : sa structure ne se modifie pas depuis l'espace privé, seuls les textes ci-dessus -->
+  <section class="container legal retract-wrap" aria-labelledby="retract-title">
+    <h2 id="retract-title">Votre demande de rétractation</h2>
+    <form id="retract-form" class="devis-form" action="retractation.php" method="post">
+      <label class="devis-consent">
+        <input type="checkbox" name="declaration" value="oui" required>
+        <span>Je / nous vous notifie / notifions par la présente ma / notre rétractation du contrat portant sur la prestation de services ci-dessous. <span class="req">*</span></span>
+      </label>
+      <div class="field full">
+        <label for="retract-prestation">Prestation <span class="req">*</span></label>
+        <input id="retract-prestation" name="prestation" type="text" required maxlength="150" placeholder="Ex. : création d'un site vitrine">
+      </div>
+      <div class="field">
+        <label for="retract-devis">N° du devis <span class="req">*</span></label>
+        <input id="retract-devis" name="numero_devis" type="text" required maxlength="40">
+      </div>
+      <div class="field">
+        <label for="retract-signe">Devis signé le <span class="req">*</span></label>
+        <input id="retract-signe" name="date_signature" type="date" required>
+      </div>
+      <div class="field full">
+        <label for="retract-nom">Nom du (des) consommateur(s) <span class="req">*</span></label>
+        <input id="retract-nom" name="nom" type="text" autocomplete="name" required maxlength="150">
+      </div>
+      <div class="field full">
+        <label for="retract-adresse">Adresse du (des) consommateur(s) <span class="req">*</span></label>
+        <textarea id="retract-adresse" name="adresse" autocomplete="street-address" required maxlength="400"></textarea>
+      </div>
+      <div class="field">
+        <label for="retract-email">Email <span class="req">*</span></label>
+        <input id="retract-email" name="email" type="email" autocomplete="email" required maxlength="150">
+        <p class="hint">Pour vous envoyer l'accusé de réception.</p>
+      </div>
+      <div class="field">
+        <label for="retract-date">Date <span class="req">*</span></label>
+        <input id="retract-date" name="date" type="date" required>
+      </div>
+
+      <!-- Piège anti-robots : champ invisible, doit rester vide -->
+      <div class="devis-hp" aria-hidden="true">
+        <label for="retract-site">Ne pas remplir</label>
+        <input id="retract-site" name="site_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <label class="devis-consent">
+        <input type="checkbox" name="consentement" value="oui" required>
+        <span>J'accepte que mes informations soient utilisées uniquement pour traiter ma rétractation. <a href="confidentialite.html" target="_blank">Politique de confidentialité</a> <span class="req">*</span></span>
+      </label>
+
+      <div class="devis-actions">
+        <button class="btn btn-primary" type="submit">Envoyer ma rétractation</button>
+        <p class="devis-msg" id="retract-msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div><a class="footer-admin" href="admin.html" aria-label="Espace privé">©</a> <span id="year"></span> DG-Dev / Dimitri Garrigues — Tous droits réservés.</div>
+      <div class="footer-links">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/retractation.js?v=6"></script>
+  <script type="module" src="js/legal.js?v=6"></script>
+</body>
+</html>

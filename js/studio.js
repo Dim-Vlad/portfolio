@@ -23,6 +23,7 @@ const PAGES = {
   mentions: new URL("../mentions-legales.html", import.meta.url).href,
   confidentialite: new URL("../confidentialite.html", import.meta.url).href,
   cgv: new URL("../cgv.html", import.meta.url).href,
+  retractation: new URL("../retractation.html", import.meta.url).href,
 };
 // Élément propre à chaque page : sert à vérifier que la bonne page a été lue
 const MARKS = {
@@ -666,6 +667,8 @@ async function open(name, todo) {
     // Brouillon d'une version précédente de l'espace privé
     delete draft.state.legal;
     draft.state.legaux ||= clone(base.legaux);
+    // Page légale ajoutée depuis l'enregistrement du brouillon
+    for (const id of LEGAL_IDS) draft.state.legaux[id] ||= clone(base.legaux[id]);
   }
   if (draft && !same(clean(draft.state), base)) {
     const when = new Date(draft.at).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });

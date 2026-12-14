@@ -227,7 +227,7 @@ export function renderAbout({ about, parcours }, edit = false) {
 
 /* ---------- Mentions légales ---------- */
 /* Pages légales (mentions, confidentialité, CGV) : une page = { title, updated, sections } */
-export const LEGAL_PAGES = { mentions: "Mentions légales", confidentialite: "Confidentialité", cgv: "CGV" };
+export const LEGAL_PAGES = { mentions: "Mentions légales", confidentialite: "Confidentialité", cgv: "CGV", retractation: "Rétractation" };
 
 export function legalHTML(id, part, edit = false) {
   const head = `<h1${ed(edit, `legaux.${id}.title`, "Titre")}>${esc(part.title)}</h1>` +

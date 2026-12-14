@@ -1109,6 +1109,9 @@ section[id] { scroll-margin-top: 88px; }
 .legal h2 { margin: 32px 0 10px; font-size: 1.2rem; }
 .legal li { color: var(--text-soft); margin-bottom: 6px; }
 .legal p a, .devis-consent a { color: var(--brand-2); text-decoration: underline; }
+.retract-wrap { padding-bottom: 64px; }
+.retract-wrap > h2 { margin-top: 40px; }
+.retract-wrap .devis-consent:first-child { font-weight: 600; color: var(--text); }
 .legal mark { background: #ffd24a; color: #141a30; padding: 1px 6px; border-radius: 4px; }
 /* Pages légales (CGV, confidentialité, mentions) */
 .legal .updated { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 28px; }
