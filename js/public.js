@@ -2,10 +2,8 @@
    Page publique : rendu de la grille, filtres, recherche
    ========================================================= */
 import { fetchProjects, fetchSettings } from "./supabase-client.js";
-import { esc, applyConfig, renderHero, renderSections, renderTarifs } from "./content.js";
+import { esc, applyConfig, renderHero, renderSections, renderTarifs, renderAbout, aboutData } from "./content.js?v=5";
 export { esc };
-
-const DEFAULT_BADGES = ["Autodidacte", "Applications web", "Sites sur mesure", "Outils métier", "Flutter / Mobile"];
 
 const cfg = window.PORTFOLIO_CONFIG || {};
 let allProjects = [];
@@ -30,37 +28,6 @@ function hydrateHero() {
 function setText(id, v) { const el = document.getElementById(id); if (el && v) el.textContent = v; }
 function initials(name) {
   return name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-}
-
-/* ---- Section À propos (contenu Supabase, repli sur config.js) ---- */
-function hydrateAbout(settings = {}) {
-  const about = settings.about || {};
-  const parcours = settings.parcours || {};
-
-  const paragraphs = Array.isArray(about.paragraphs) && about.paragraphs.length ? about.paragraphs : cfg.OWNER_ABOUT || [];
-  const badges = Array.isArray(about.badges) && about.badges.length ? about.badges : DEFAULT_BADGES;
-  const facts = Array.isArray(parcours.facts) && parcours.facts.length ? parcours.facts : cfg.OWNER_FACTS || [];
-
-  const textEl = document.getElementById("about-text");
-  if (textEl) {
-    const paras = paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
-    const badgeHTML = badges.length
-      ? `<div class="badges">${badges.map((b) => `<span class="badge">${esc(b)}</span>`).join("")}</div>`
-      : "";
-    textEl.innerHTML = paras + badgeHTML;
-  }
-
-  const factsEl = document.getElementById("about-facts");
-  if (factsEl) {
-    factsEl.innerHTML = facts
-      .map(
-        (f) => `<div class="fact">
-        <span class="fact-ico">${esc(f.icon || "•")}</span>
-        <div><div class="fact-label">${esc(f.label)}</div><div class="fact-value">${esc(f.value)}</div></div>
-      </div>`
-      )
-      .join("");
-  }
 }
 
 /* ---- Fenêtre contact ---- */
@@ -128,6 +95,17 @@ function socialLink(name, href, key) {
   return `<a class="social-link" href="${esc(href)}" target="_blank" rel="noopener">${SOCIAL_ICONS[key] || ""}<span>${esc(name)}</span></a>`;
 }
 
+/* ---- Contenus modifiables depuis l'espace privé ---- */
+function applySettings(settings, edit = false) {
+  applyConfig(cfg, settings);
+  hydrateHero();
+  renderContact();
+  renderHero(settings.hero);
+  renderSections(settings.sections);
+  renderTarifs(settings.tarifs, edit);
+  renderAbout(aboutData(settings, cfg), edit);
+}
+
 /* ---- Chargement ---- */
 async function load() {
   hydrateHero();
@@ -139,23 +117,22 @@ async function load() {
   } catch (e) {
     console.warn("Settings indisponibles, repli sur la config locale.", e);
   }
-  applyConfig(cfg, settings);
-  hydrateHero();
-  renderContact();
-  renderHero(settings.hero);
-  renderSections(settings.sections);
-  renderTarifs(settings.tarifs);
-  hydrateAbout(settings);
+  applySettings(settings);
   try {
     allProjects = await fetchProjects();
+    buildFilters();
+    render();
+    updateStats();
   } catch (e) {
     console.error(e);
     grid.innerHTML = errorState(e.message);
+  }
+  // Aperçu de l'espace privé : la page devient modifiable sur place
+  if (new URLSearchParams(location.search).has("edition")) {
+    const { startEdition } = await import("./edition.js?v=5");
+    startEdition("index", (state) => applySettings(state, true));
     return;
   }
-  buildFilters();
-  render();
-  updateStats();
   // Les projets chargés au-dessus décalent ces sections : on se recale sur l'ancre
   if (location.hash === "#tarifs" || location.hash === "#devis")
     document.fonts.ready.then(() => requestAnimationFrame(() => document.querySelector(location.hash).scrollIntoView({ behavior: "instant" })));

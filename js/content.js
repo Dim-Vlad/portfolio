@@ -101,50 +101,123 @@ export function renderSections(sections) {
   if (sections.portrait) document.querySelector(".about-portrait").src = sections.portrait;
 }
 
-/* Nom d'une formule dans le formulaire de devis */
-export function projectLabel(group, plan) {
-  return [group.prefix, plan.name].filter(Boolean).join(" ");
+/* ---------- Mode édition (espace privé) ----------
+   Dans l'aperçu de l'espace privé, chaque texte porte son chemin dans les
+   données (data-edit) pour être modifié sur place, et chaque bloc
+   sélectionnable porte data-sel. Hors édition, rien de tout cela n'est écrit. */
+function ed(edit, path, ph, mode = "") {
+  if (!edit) return "";
+  return ` data-edit="${esc(path)}" data-ph="${esc(ph)}"${mode ? ` data-mode="${mode}"` : ""}`;
+}
+function sel(edit, value) {
+  return edit ? ` data-sel="${esc(value)}"` : "";
 }
 
-export function renderTarifs(tarifs) {
-  if (!tarifs?.groups?.length) return;
-  document.getElementById("tarifs-content").innerHTML = tarifs.groups.map(groupHTML).join("");
+/* ---------- Tarifs ----------
+   { groups: [{ title, note, plans: [{ name, subtitle, price, period, features,
+     star, badge, button, projet }] }], choices: [liste « Votre projet » du devis] }
+   L'ancien format (préfixe et texte de bouton par catégorie, « extras ») reste lu. */
+export function projectLabel(group, plan) {
+  return plan.projet || [group.prefix, plan.name].filter(Boolean).join(" ");
+}
 
-  // La liste « Votre projet » du formulaire de devis suit les formules
-  const select = document.getElementById("devis-projet");
-  const current = select.value;
+export function devisChoices(tarifs) {
+  if (Array.isArray(tarifs.choices)) return tarifs.choices;
   const names = [
     ...tarifs.groups.flatMap((g) => (g.plans || []).map((p) => projectLabel(g, p))),
     ...(tarifs.extras || []),
     OTHER_PROJECT,
   ];
-  select.innerHTML = `<option value="">Choisir…</option>` +
-    [...new Set(names)].map((n) => `<option>${esc(n)}</option>`).join("");
+  return [...new Set(names)];
+}
+
+export function renderTarifs(tarifs, edit = false) {
+  if (!tarifs?.groups) return;
+  document.getElementById("tarifs-content").innerHTML = tarifs.groups.map((g, i) => groupHTML(g, i, edit)).join("");
+
+  // Liste « Votre projet » du formulaire de devis
+  const select = document.getElementById("devis-projet");
+  const current = select.value;
+  const names = devisChoices(tarifs);
+  select.innerHTML = `<option value="">Choisir…</option>` + names.map((n) => `<option>${esc(n)}</option>`).join("");
   if (names.includes(current)) select.value = current;
 }
 
-function groupHTML(g) {
-  return `<h3 class="offer-sub">${esc(g.title)}</h3>
-    <div class="price-grid">${(g.plans || []).map((p) => planHTML(g, p)).join("")}</div>
-    ${g.note ? `<p class="price-notes">${inline(g.note)}</p>` : ""}`;
+function groupHTML(g, i, edit) {
+  const at = `tarifs.groups.${i}`;
+  const note = g.note || edit
+    ? `<p class="price-notes"${ed(edit, `${at}.note`, "Note sous les formules (facultatif)", "inline")}>${inline(g.note)}</p>`
+    : "";
+  return `<div class="price-group"${sel(edit, `group:${i}`)}>
+    <h3 class="offer-sub"${ed(edit, `${at}.title`, "Nom de la catégorie")}>${esc(g.title)}</h3>
+    <div class="price-grid">${(g.plans || []).map((p, j) => planHTML(g, p, `${at}.plans.${j}`, `plan:${i}.${j}`, edit)).join("")}</div>
+    ${note}
+  </div>`;
 }
 
-function planHTML(g, p) {
-  return `<article class="price-card${p.star ? " is-star" : ""}">
-    ${p.star && p.badge ? `<span class="price-badge">${esc(p.badge)}</span>` : ""}
-    <h4>${esc(p.name)}</h4>
-    <p class="price-for">${esc(p.subtitle)}</p>
-    <p class="price-amount">${esc(p.price)}${p.period ? ` <small>${esc(p.period)}</small>` : ""}</p>
-    <ul>${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-    <a class="btn ${p.star ? "btn-primary" : "btn-ghost"}" href="#devis" data-projet="${esc(projectLabel(g, p))}">${esc(g.button || "Demander un devis")}</a>
+function planHTML(g, p, at, id, edit) {
+  const features = p.features?.length || !edit ? p.features || [] : [""];
+  const amount = p.price || p.period || edit
+    ? `<p class="price-amount"><span${ed(edit, `${at}.price`, "Prix")}>${esc(p.price)}</span>${p.period || edit ? ` <small${ed(edit, `${at}.period`, "précision")}>${esc(p.period)}</small>` : ""}</p>`
+    : "";
+  return `<article class="price-card${p.star ? " is-star" : ""}"${sel(edit, id)}>
+    ${p.star && (p.badge || edit) ? `<span class="price-badge"${ed(edit, `${at}.badge`, "Badge")}>${esc(p.badge)}</span>` : ""}
+    <h4${ed(edit, `${at}.name`, "Nom de la formule")}>${esc(p.name)}</h4>
+    <p class="price-for"${ed(edit, `${at}.subtitle`, "Pour qui ?")}>${esc(p.subtitle)}</p>
+    ${amount}
+    <ul>${features.map((f, k) => `<li${ed(edit, `${at}.features.${k}`, "Ce qui est inclus", "item")}>${esc(f)}</li>`).join("")}</ul>
+    <a class="btn ${p.star ? "btn-primary" : "btn-ghost"}" href="#devis" data-projet="${esc(projectLabel(g, p))}"${ed(edit, `${at}.button`, "Texte du bouton")}>${esc(p.button || g.button || "Demander un devis")}</a>
   </article>`;
 }
 
+/* ---------- À propos et parcours ---------- */
+export const DEFAULT_BADGES = ["Autodidacte", "Applications web", "Sites sur mesure", "Outils métier", "Flutter / Mobile"];
+
+/* Contenu enregistré, ou celui de config.js tant que rien n'est enregistré */
+export function aboutData(settings, cfg) {
+  const about = settings.about || {};
+  const parcours = settings.parcours || {};
+  const pick = (v, fallback) => (Array.isArray(v) && v.length ? v : fallback || []);
+  return {
+    about: { paragraphs: pick(about.paragraphs, cfg.OWNER_ABOUT), badges: pick(about.badges, DEFAULT_BADGES) },
+    parcours: { facts: pick(parcours.facts, cfg.OWNER_FACTS) },
+  };
+}
+
+export function renderAbout({ about, parcours }, edit = false) {
+  const textEl = document.getElementById("about-text");
+  const paragraphs = about.paragraphs.length || !edit ? about.paragraphs : [""];
+  const badges = about.badges.length || !edit ? about.badges : [""];
+  if (textEl) {
+    textEl.innerHTML = paragraphs.map((p, i) => `<p${ed(edit, `about.paragraphs.${i}`, "Paragraphe", "para")}>${esc(p).replace(/\n/g, "<br>")}</p>`).join("") +
+      (badges.length
+        ? `<div class="badges">${badges.map((b, i) => `<span class="badge"${ed(edit, `about.badges.${i}`, "Compétence", "item")}>${esc(b)}</span>`).join("")}</div>`
+        : "");
+  }
+  const factsEl = document.getElementById("about-facts");
+  if (factsEl) {
+    factsEl.innerHTML = parcours.facts.map((f, i) => `<div class="fact">
+        <span class="fact-ico"${ed(edit, `parcours.facts.${i}.icon`, "•")}>${esc(edit ? f.icon : f.icon || "•")}</span>
+        <div><div class="fact-label"${ed(edit, `parcours.facts.${i}.label`, "Intitulé")}>${esc(f.label)}</div>
+        <div class="fact-value"${ed(edit, `parcours.facts.${i}.value`, "Valeur")}>${esc(f.value)}</div></div>
+      </div>`).join("");
+  }
+}
+
 /* ---------- Mentions légales ---------- */
-export function legalHTML(legal) {
+export function legalHTML(legal, edit = false) {
   return ["mentions", "confidentialite"]
-    .map((id) => `<h1 id="${id}">${esc(legal[id].title)}</h1>` +
-      legal[id].sections.map((s) => (s.title ? `<h2>${esc(s.title)}</h2>` : "") + rich(s.text)).join(""))
+    .map((id) => {
+      const part = legal[id];
+      const head = `<h1 id="${id}"${ed(edit, `legal.${id}.title`, "Titre")}>${esc(part.title)}</h1>`;
+      if (!edit)
+        return head + part.sections.map((s) => (s.title ? `<h2>${esc(s.title)}</h2>` : "") + rich(s.text)).join("");
+      return `<div${sel(true, `legalpart:${id}`)}>${head}</div>` +
+        part.sections.map((s, i) => `<div class="legal-rub"${sel(true, `legal:${id}.${i}`)}>
+          <h2${ed(true, `legal.${id}.sections.${i}.title`, "Titre de la rubrique (facultatif)")}>${esc(s.title)}</h2>
+          <div${ed(true, `legal.${id}.sections.${i}.text`, "Texte de la rubrique", "rich")}>${rich(s.text)}</div>
+        </div>`).join("");
+    })
     .join("");
 }
 
@@ -193,10 +266,10 @@ export function readContact(cfg) {
 }
 
 export function readSections(doc) {
-  const out = { portrait: doc.querySelector(".about-portrait").getAttribute("src") };
+  const out = { portrait: doc.querySelector(".about-portrait")?.getAttribute("src") || "img/portrait.jpeg" };
   for (const id of SECTIONS) {
     const head = doc.querySelector(`#${id} .section-head`);
-    out[id] = { title: textOf(head.querySelector("h2")), text: textOf(head.querySelector("p")) };
+    out[id] = { title: textOf(head?.querySelector("h2")), text: textOf(head?.querySelector("p")) };
   }
   return out;
 }
@@ -205,40 +278,36 @@ export function readTarifs(doc) {
   const groups = [...doc.querySelectorAll("#tarifs-content .offer-sub")].map((h) => {
     const grid = h.nextElementSibling;
     const note = grid.nextElementSibling;
-    const cards = [...grid.querySelectorAll(".price-card")];
-    const btn = cards[0].querySelector("a.btn");
     return {
       title: textOf(h),
-      button: textOf(btn),
-      // « Abonnement Entretien » moins « Entretien » = préfixe « Abonnement »
-      prefix: btn.dataset.projet.slice(0, -textOf(cards[0].querySelector("h4")).length).trim(),
-      plans: cards.map((c) => {
-        const period = textOf(c.querySelector(".price-amount small"));
-        const amount = textOf(c.querySelector(".price-amount"));
+      plans: [...grid.querySelectorAll(".price-card")].map((c) => {
+        const small = c.querySelector(".price-amount small");
+        const amount = c.querySelector(".price-amount")?.cloneNode(true);
+        amount?.querySelector("small")?.remove();
+        const btn = c.querySelector("a.btn");
         return {
           name: textOf(c.querySelector("h4")),
           subtitle: textOf(c.querySelector(".price-for")),
-          price: (period ? amount.slice(0, -period.length) : amount).trim(),
-          period,
+          price: textOf(amount),
+          period: textOf(small),
           features: [...c.querySelectorAll("li")].map(textOf),
           star: c.classList.contains("is-star"),
           badge: textOf(c.querySelector(".price-badge")),
+          button: textOf(btn),
+          projet: btn?.dataset.projet || "",
         };
       }),
       note: note?.matches(".price-notes") ? textOf(note) : "",
     };
   });
-  const names = groups.flatMap((g) => g.plans.map((p) => projectLabel(g, p)));
-  const extras = [...doc.querySelectorAll("#devis-projet option")]
-    .filter((o) => o.value && o.value !== OTHER_PROJECT && !names.includes(o.value))
-    .map((o) => o.value);
-  return { groups, extras };
+  const choices = [...doc.querySelectorAll("#devis-projet option")].map((o) => o.value).filter(Boolean);
+  return { groups, choices };
 }
 
 export function readLegal(doc) {
   const legal = {};
   let part, section;
-  for (const el of doc.getElementById("legal-content").children) {
+  for (const el of doc.getElementById("legal-content")?.children || []) {
     if (el.tagName === "H1") {
       legal[el.id] = part = { title: textOf(el), sections: [] };
       section = null;

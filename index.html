@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
   <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
@@ -156,6 +156,7 @@
 
     <p class="price-notes">
       Aussi disponibles : <strong>Boutique en ligne</strong> à partir de 1 500 € · <strong>Refonte</strong> à partir de 600 € ·
+      <strong>Migration</strong> vers un nouvel hébergeur à partir de 250 € ·
       options (page supplémentaire 80 €, module d'inscriptions ou billetterie 300 €, logo 150 €…).
     </p>
 
@@ -206,6 +207,52 @@
       Premier mois d'abonnement offert avec toute création de site. Engagement de 12 mois, ou 2 mois offerts en paiement annuel.<br>
       Acompte de 30 % à la commande, solde à la mise en ligne. TVA non applicable, art. 293 B du CGI.
     </p>
+
+    <h3 class="offer-sub">Dépannage et montage de PC</h3>
+    <div class="price-grid">
+      <article class="price-card">
+        <h4>Dépannage à domicile</h4>
+        <p class="price-for">Panne, lenteurs, virus, problème de connexion</p>
+        <p class="price-amount">40 € <small>/ 1re heure</small></p>
+        <ul>
+          <li>Déplacement inclus (10 km autour de Toulon)</li>
+          <li>Diagnostic offert si réparation acceptée</li>
+          <li>30 € par heure supplémentaire</li>
+          <li>Pièces facturées à part, sur devis</li>
+        </ul>
+        <a class="btn btn-ghost" href="#devis" data-projet="Dépannage informatique">Demander une intervention</a>
+      </article>
+
+      <article class="price-card">
+        <h4>Entretien de votre PC</h4>
+        <p class="price-for">Un ordinateur plus rapide et plus sûr</p>
+        <ul>
+          <li>Nettoyage et optimisation : 49 €</li>
+          <li>Réinstallation complète avec sauvegarde : 69 €</li>
+          <li>Mise en service d'un nouvel ordinateur : 49 €</li>
+          <li>Remplacement d'un composant : 30 € + pièce</li>
+        </ul>
+        <a class="btn btn-ghost" href="#devis" data-projet="Dépannage informatique">Demander une intervention</a>
+      </article>
+
+      <article class="price-card is-star">
+        <span class="price-badge">Sur mesure</span>
+        <h4>Montage de PC</h4>
+        <p class="price-for">Gaming, bureautique, montage vidéo</p>
+        <p class="price-amount">89 € <small>+ composants</small></p>
+        <ul>
+          <li>Conseil sur les composants selon votre budget</li>
+          <li>Montage et câblage soignés</li>
+          <li>Installation du système et des pilotes</li>
+          <li>Tests de stabilité avant remise</li>
+        </ul>
+        <a class="btn btn-primary" href="#devis" data-projet="Montage de PC">Demander un devis</a>
+      </article>
+    </div>
+
+    <p class="price-notes">
+      Composants et matériel vendus au prix d'achat + 10 à 15 %, garantie fabricant incluse. Main-d'œuvre garantie 3 mois.
+    </p>
     </div>
   </section>
 
@@ -252,9 +299,12 @@
           <option>Pro</option>
           <option>Boutique en ligne</option>
           <option>Refonte</option>
+          <option>Migration</option>
           <option>Abonnement Entretien</option>
           <option>Abonnement Gestion</option>
           <option>Abonnement Gestion +</option>
+          <option>Dépannage informatique</option>
+          <option>Montage de PC</option>
           <option>Autre / je ne sais pas encore</option>
         </select>
       </div>
@@ -339,10 +389,10 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-  <script src="js/config.js?v=2"></script>
-  <script src="js/data.js?v=2"></script>
-  <script src="js/nav.js?v=2"></script>
-  <script src="js/devis.js?v=2"></script>
-  <script type="module" src="js/public.js?v=2"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/nav.js?v=5"></script>
+  <script src="js/devis.js?v=5"></script>
+  <script type="module" src="js/public.js?v=5"></script>
 </body>
 </html>

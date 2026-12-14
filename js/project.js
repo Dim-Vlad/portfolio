@@ -3,8 +3,8 @@
    Galerie d'images, description détaillée, téléchargement
    ========================================================= */
 import { fetchProject, fetchSettings } from "./supabase-client.js";
-import { esc, renderContact, setupContact, youtubeId } from "./public.js?v=2";
-import { applyConfig } from "./content.js";
+import { esc, renderContact, setupContact, youtubeId } from "./public.js?v=5";
+import { applyConfig } from "./content.js?v=5";
 
 const cfg = window.PORTFOLIO_CONFIG || {};
 const root = document.getElementById("project");

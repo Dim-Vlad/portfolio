@@ -28,7 +28,8 @@ Portfolio/
 │   ├── public.js       → logique de la page publique
 │   ├── content.js      → contenus modifiables (accueil, tarifs, mentions légales…)
 │   ├── legal.js        → affichage des mentions légales
-│   ├── admin-content.js → éditeurs de contenu de l'espace privé
+│   ├── studio.js       → modification du site sur place (espace privé)
+│   ├── edition.js      → mode édition de la page publique dans l'aperçu
 │   └── admin.js        → logique de l'espace privé
 ├── supabase/schema.sql → à exécuter une fois dans Supabase
 └── README.md
@@ -86,9 +87,12 @@ Ouvrez simplement `index.html` dans votre navigateur.
 2. Connectez-vous avec l'email/mot de passe créés à l'étape 2.
 3. **+ Nouveau projet** pour ajouter une réalisation : titre, catégorie, description,
    technologies, image de couverture (téléversée ou via URL), liens, « à la une », ordre d'affichage.
-4. **Contenu du site** : accueil, présentation, titres et photo, tarifs, contact, mentions légales.
-   Une fois enregistrés ici, les textes écrits dans les fichiers HTML ne servent plus que de secours.
-5. Les changements sont visibles **immédiatement** sur le portfolio public.
+4. **Modifier le site** : la vraie page s'affiche ; cliquez sur un texte pour le modifier sur place,
+   ou sur une carte / un bloc pour voir ses réglages dans le panneau de droite (mise en avant,
+   ordre, ajout, suppression, choix du formulaire de devis…). Les modifications restent en brouillon
+   sur l'appareil jusqu'à **Publier**. Une fois publiés, les textes écrits dans les fichiers HTML
+   ne servent plus que de secours.
+5. Les projets sont visibles **immédiatement** sur le portfolio public ; le contenu du site, dès la publication.
 
 ---
 

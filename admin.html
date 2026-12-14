@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
   <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
@@ -36,34 +36,19 @@
       <div class="section-head">
         <div>
           <h2>Contenu du site</h2>
-          <p>Choisissez ce que vous voulez modifier.</p>
+          <p>Modifiez les textes directement sur la page, comme un visiteur la voit. Rien n'est en ligne avant « Publier ».</p>
         </div>
+        <button type="button" class="btn btn-primary" data-studio="index">✏️ Modifier le site</button>
       </div>
-      <div class="editor-grid">
-        <button type="button" class="editor-card" data-editor="hero">
-          <span class="fs-ico">🏠</span>
-          <span><strong>Accueil</strong><small>Disponibilité, accroche, boutons et chiffres</small></span>
-        </button>
-        <button type="button" class="editor-card" id="edit-content-btn">
-          <span class="fs-ico">🙂</span>
-          <span><strong>Présentation &amp; parcours</strong><small>Texte « À propos », compétences, parcours</small></span>
-        </button>
-        <button type="button" class="editor-card" data-editor="sections">
-          <span class="fs-ico">🔤</span>
-          <span><strong>Titres et photo</strong><small>Titres des sections et photo de présentation</small></span>
-        </button>
-        <button type="button" class="editor-card" data-editor="tarifs">
-          <span class="fs-ico">💶</span>
-          <span><strong>Tarifs</strong><small>Catégories, formules, prix et notes</small></span>
-        </button>
-        <button type="button" class="editor-card" data-editor="contact">
-          <span class="fs-ico">📇</span>
-          <span><strong>Contact et réseaux</strong><small>Email, téléphone, liens</small></span>
-        </button>
-        <button type="button" class="editor-card" data-editor="legal">
-          <span class="fs-ico">⚖️</span>
-          <span><strong>Mentions légales</strong><small>Mentions et confidentialité</small></span>
-        </button>
+      <div class="studio-shortcuts">
+        <span>Aller directement à :</span>
+        <button type="button" class="chip" data-studio="index.hero:hero">Accueil</button>
+        <button type="button" class="chip" data-studio="index#apropos:about">À propos</button>
+        <button type="button" class="chip" data-studio="index#projets:section:projets">Projets</button>
+        <button type="button" class="chip" data-studio="index#tarifs:section:tarifs">Tarifs</button>
+        <button type="button" class="chip" data-studio="index#devis:devis">Demande de devis</button>
+        <button type="button" class="chip" data-studio="index:contact">Coordonnées</button>
+        <button type="button" class="chip" data-studio="legal#mentions:legalpart:mentions">Mentions légales</button>
       </div>
 
       <div class="section-head">
@@ -213,53 +198,27 @@
     </div>
   </div>
 
-  <!-- Modale : Présentation & parcours -->
-  <div class="modal-overlay" id="content-modal">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Présentation &amp; parcours</h3>
-        <button class="btn btn-icon btn-ghost" id="content-close" aria-label="Fermer">✕</button>
+  <!-- Modification du site sur place (js/studio.js) -->
+  <div class="studio" id="studio" hidden>
+    <header class="st-bar">
+      <div class="st-seg" id="st-pages" role="group" aria-label="Page">
+        <button type="button" data-page="index" class="is-on">Page d'accueil</button>
+        <button type="button" data-page="legal">Mentions légales</button>
       </div>
-      <form id="content-form">
-        <div class="modal-body">
-          <div class="field">
-            <label for="c-paragraphs">Texte « À propos »</label>
-            <textarea id="c-paragraphs" style="min-height:140px" placeholder="Un paragraphe par ligne…"></textarea>
-            <div class="hint">Laissez une ligne vide entre deux paragraphes (chaque bloc devient un paragraphe).</div>
-          </div>
-          <div class="field">
-            <label for="c-badges">Compétences (badges, séparés par des virgules)</label>
-            <input id="c-badges" placeholder="Autodidacte, Applications web, Flutter / Mobile…" />
-          </div>
-          <div class="field">
-            <label>Parcours</label>
-            <div id="c-facts"></div>
-            <button type="button" class="btn btn-ghost" id="c-add-fact" style="margin-top:8px">+ Ajouter une ligne</button>
-            <div class="hint">Icône (emoji) · intitulé · valeur. Ex. 🎓 · STUDI — Graduate Développeur Flutter · 2023 – 2029</div>
-          </div>
-        </div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn-ghost" id="content-cancel">Annuler</button>
-          <button type="submit" class="btn btn-primary" id="content-save">Enregistrer</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modale : contenus du site (remplie par js/admin-content.js) -->
-  <div class="modal-overlay" id="site-modal">
-    <div class="modal modal-wide">
-      <div class="modal-head">
-        <h3 id="site-title"></h3>
-        <button class="btn btn-icon btn-ghost" id="site-close" aria-label="Fermer">✕</button>
+      <div class="st-seg" id="st-device" role="group" aria-label="Taille de l'aperçu">
+        <button type="button" data-device="desktop" class="is-on" title="Ordinateur">🖥️<span> Ordinateur</span></button>
+        <button type="button" data-device="mobile" title="Mobile">📱<span> Mobile</span></button>
       </div>
-      <form id="site-form" novalidate>
-        <div class="modal-body" id="site-body"></div>
-        <div class="modal-foot">
-          <button type="button" class="btn btn-ghost" id="site-cancel">Annuler</button>
-          <button type="submit" class="btn btn-primary" id="site-save">Enregistrer</button>
-        </div>
-      </form>
+      <span class="st-status" id="st-status" aria-live="polite"></span>
+      <div class="st-actions">
+        <button type="button" class="btn btn-ghost" id="st-revert">Annuler les modifications</button>
+        <button type="button" class="btn btn-primary" id="st-publish">Publier</button>
+        <button type="button" class="btn btn-icon btn-ghost" id="st-close" aria-label="Fermer">✕</button>
+      </div>
+    </header>
+    <div class="st-main">
+      <div class="st-stage"><iframe id="st-frame" title="Aperçu du site"></iframe></div>
+      <aside class="st-panel" id="st-panel" aria-label="Réglages"></aside>
     </div>
   </div>
 
@@ -274,8 +233,8 @@
     });
     obs.observe(document.getElementById("dash-view"), { attributes: true, attributeFilter: ["style"] });
   </script>
-  <script src="js/config.js?v=2"></script>
-  <script src="js/data.js?v=2"></script>
-  <script type="module" src="js/admin.js?v=2"></script>
+  <script src="js/config.js?v=5"></script>
+  <script src="js/data.js?v=5"></script>
+  <script type="module" src="js/admin.js?v=5"></script>
 </body>
 </html>
