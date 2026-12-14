@@ -1,4 +1,5 @@
 User-agent: *
-Allow: /
+Disallow: /admin.html
+Disallow: /devis.php
 
 Sitemap: https://dg-dev.pro/sitemap.xml
