@@ -10,7 +10,7 @@ import { fetchSettings, saveSetting, uploadImage } from "./supabase-client.js";
 import {
   LEGAL_PAGES, OTHER_PROJECT, aboutData, devisChoices, projectLabel,
   readContact, readHero, readLegal, readSections, readTarifs,
-} from "./content.js?v=6";
+} from "./content.js?v=11";
 
 const cfg = window.PORTFOLIO_CONFIG || {};
 // « legaux » : mentions légales, confidentialité et CGV (l'ancien réglage « legal » n'est plus utilisé)
@@ -206,6 +206,7 @@ function clean(s) {
   const c = clone(s);
   c.about.paragraphs = c.about.paragraphs.map((p) => p.trim()).filter(Boolean);
   c.about.badges = c.about.badges.map((b) => b.trim()).filter(Boolean);
+  c.parcours.text = (c.parcours.text || "").trim();
   c.parcours.facts = c.parcours.facts.filter((f) => f.label?.trim() || f.value?.trim());
   for (const g of c.tarifs.groups) for (const p of g.plans) p.features = p.features.map((f) => f.trim()).filter(Boolean);
   const used = c.tarifs.groups.flatMap((g) => g.plans.map((p) => p.projet)).filter(Boolean);
@@ -316,8 +317,8 @@ const PANELS = {
   about() {
     const list = state.about.badges;
     return [
-      back(), ...heading("Présentation", "Cliquez sur un paragraphe pour le modifier. Entrée va à la ligne ; deux fois Entrée crée un nouveau paragraphe. Un paragraphe vidé puis Retour arrière disparaît."),
-      btn("+ Ajouter un paragraphe", () => {
+      back(), ...heading("Comment je travaille", "Une carte par point. Écrivez « Intitulé : description » : l'intitulé s'affiche en gras. Deux fois Entrée crée la carte suivante ; une carte vidée puis Retour arrière disparaît."),
+      btn("+ Ajouter un point", () => {
         state.about.paragraphs.push("");
         update({ focus: `about.paragraphs.${state.about.paragraphs.length - 1}` });
       }),
@@ -330,7 +331,11 @@ const PANELS = {
   parcours() {
     const facts = state.parcours.facts;
     return [
-      back(), ...heading("Parcours", "Icône, intitulé et valeur se modifient dans l'aperçu. Pour une icône : touche Windows + point ouvre les emojis."),
+      back(), ...heading("Parcours", "Le titre, le texte et les lignes de la carte se modifient dans l'aperçu. Dans le texte, Entrée crée un nouveau paragraphe."),
+      btn("Modifier le texte", () => api?.focus("parcours.text"), "btn btn-ghost st-wide"),
+      ...formatBar("Cliquez d'abord dans le texte du parcours."),
+      h("p", { class: "st-label" }, "Lignes de la carte"),
+      hint("Pour une icône : touche Windows + point ouvre les emojis."),
       rows(facts, (f) => `${f.icon || "•"} ${f.label || f.value || "(vide)"}`, { onFocus: (i) => api?.focus(`parcours.facts.${i}.label`) }),
       btn("+ Ajouter une ligne", () => {
         facts.push({ icon: "", label: "", value: "" });
@@ -482,18 +487,9 @@ const PANELS = {
     const s = list?.[si];
     if (!s) return PANELS.general();
     titleOf = () => s.title || "Rubrique sans titre";
-    const cmd = (c, value) => { if (!api?.command(c, value)) toast("Cliquez d'abord dans le texte de la rubrique.", ""); };
-    const keep = { onmousedown: (e) => e.preventDefault() };
     return [
-      back(), ...heading("", "Entrée crée un nouveau paragraphe. Les adresses web, emails et numéros de téléphone deviennent des liens automatiquement."),
-      h("div", { class: "st-row" },
-        btn("Gras", () => cmd("bold"), "btn btn-ghost", keep),
-        btn("Liste à puces", () => cmd("insertUnorderedList"), "btn btn-ghost", keep),
-        btn("Lien", () => {
-          const url = prompt("Adresse du lien : une page du site (ex. cgv.html), https://…, ou mailto:…");
-          if (url?.trim()) cmd("createLink", url.trim());
-        }, "btn btn-ghost", keep)),
-      hint("Pour un lien : sélectionnez d'abord le texte dans l'aperçu, puis cliquez sur « Lien »."),
+      back(), ...heading("", "Entrée crée un nouveau paragraphe."),
+      ...formatBar("Cliquez d'abord dans le texte de la rubrique."),
       hint("Tout texte de la forme [À COMPLÉTER …] est surligné en jaune sur le site."),
       h("div", { class: "st-row" },
         btn("↑ Monter", () => moveRubric(id, si, -1), "btn btn-ghost", { disabled: si === 0 }),
@@ -508,6 +504,22 @@ const PANELS = {
     ];
   },
 };
+
+/* Mise en forme d'un texte riche de l'aperçu (gras, liste, lien) */
+function formatBar(notFocused) {
+  const cmd = (c, value) => { if (!api?.command(c, value)) toast(notFocused, ""); };
+  const keep = { onmousedown: (e) => e.preventDefault() }; // garde la sélection dans l'aperçu
+  return [
+    h("div", { class: "st-row" },
+      btn("Gras", () => cmd("bold"), "btn btn-ghost", keep),
+      btn("Liste à puces", () => cmd("insertUnorderedList"), "btn btn-ghost", keep),
+      btn("Lien", () => {
+        const url = prompt("Adresse du lien : une page du site (ex. cgv.html), https://…, ou mailto:…");
+        if (url?.trim()) cmd("createLink", url.trim());
+      }, "btn btn-ghost", keep)),
+    hint("Pour un lien : sélectionnez d'abord le texte dans l'aperçu, puis cliquez sur « Lien ». Les adresses web, emails et numéros de téléphone deviennent des liens automatiquement."),
+  ];
+}
 
 function check(label, value, onchange) {
   const id = `st-chk-${Math.random().toString(36).slice(2, 8)}`;

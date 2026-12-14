@@ -25,6 +25,14 @@ window.PORTFOLIO_CONFIG = {
     "Je consolide cette pratique par une formation diplômante Graduate Développeur Flutter chez STUDI (2023–2029), pour aller plus loin — notamment vers le développement d'applications mobiles.",
   ],
 
+  // Texte de la carte « Parcours », tant qu'il n'a pas été modifié dans l'espace privé
+  // (une ligne vide sépare deux paragraphes)
+  OWNER_PARCOURS:
+    "Je m'appelle Dimitri, j'habite à Toulon et je suis développeur web.\n\n" +
+    "Pendant plus de 13 ans, j'ai travaillé au service du public, au contact quotidien des particuliers, des commerçants et des professionnels de la région. J'y ai appris l'essentiel : écouter, être fiable, et tenir mes engagements.\n\n" +
+    "Passionné d'informatique depuis toujours, j'ai fait de cette passion mon métier en me formant au développement web. Je crée aujourd'hui des sites et des outils sur mesure, et je dépanne aussi les ordinateurs de ceux qui en ont besoin.\n\n" +
+    "Je suis également président d'un club de volley-ball de la région. Je connais donc de l'intérieur la réalité d'une association : des bénévoles qui manquent de temps, des inscriptions à gérer, des partenaires à valoriser, et un site qui doit pouvoir se mettre à jour sans être informaticien.",
+
   // Parcours (affiché dans la carte « À propos »)
   OWNER_FACTS: [
     { icon: "🎓", label: "STUDI — Graduate Développeur Flutter", value: "2023 – 2029" },

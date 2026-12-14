@@ -8,7 +8,7 @@
    ici, on ne fait que les afficher et signaler les modifications.
    Rien n'est enregistré depuis cette page.
    ========================================================= */
-import { linkMarkup } from "./content.js?v=6";
+import { linkMarkup, renderHeadline } from "./content.js?v=11";
 
 /* Textes fixes de la page d'accueil : sélecteur, chemin dans les données, texte d'aide */
 const STATIC = [
@@ -16,7 +16,6 @@ const STATIC = [
   ["#hero-hello", "hero.hello", "Formule d'accueil"],
   ["#owner-name", "hero.name", "Votre nom"],
   ["#owner-tagline", "hero.tagline", "Phrase d'accroche"],
-  ["#owner-role", "hero.role", "Métier (facultatif)"],
   ["#hero-cta-1", "hero.cta1", "Bouton vers le devis"],
   ["#hero-cta-2", "hero.cta2", "Bouton vers les projets"],
   ["#stat-projects-label", "hero.statProjects", "Libellé"],
@@ -35,6 +34,7 @@ const BLOCKS = [
   ...["apropos", "projets", "tarifs", "devis"].map((id) => [`#${id} .section-head`, `section:${id}`]),
   [".about-portrait", "portrait"],
   ["#about-text", "about"],
+  ["#about-parcours", "parcours"],
   [".about-card", "parcours"],
   ["#devis-form", "devis"],
 ];
@@ -100,7 +100,10 @@ function bindStatic(state) {
     if (!el) continue;
     el.dataset.edit = path;
     el.dataset.ph = ph;
-    el.textContent = get(state, path) ?? "";
+    const value = get(state, path) ?? "";
+    // Titre d'accueil : nom en dégradé comme sur le site (sauf pendant la saisie)
+    if (path === "hero.name" && value && el !== document.activeElement) renderHeadline(el, value);
+    else el.textContent = value;
   }
   for (const [selector, value] of BLOCKS) document.querySelector(selector)?.setAttribute("data-sel", value);
   // Masqués sur le site quand ils sont désactivés ou vides : visibles ici, en grisé

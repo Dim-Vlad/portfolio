@@ -2,7 +2,7 @@
    Page publique : rendu de la grille, filtres, recherche
    ========================================================= */
 import { fetchProjects, fetchSettings } from "./supabase-client.js";
-import { esc, applyConfig, renderHero, renderSections, renderTarifs, renderAbout, aboutData } from "./content.js?v=6";
+import { esc, applyConfig, renderHeadline, renderHero, renderSections, renderTarifs, renderAbout, aboutData } from "./content.js?v=11";
 export { esc };
 
 const cfg = window.PORTFOLIO_CONFIG || {};
@@ -16,8 +16,7 @@ const searchInput = document.getElementById("search");
 
 /* ---- Hero depuis la config ---- */
 function hydrateHero() {
-  setText("owner-name", cfg.OWNER_NAME);
-  setText("owner-role", cfg.OWNER_ROLE);
+  renderHeadline(document.getElementById("owner-name"), cfg.OWNER_HEADLINE || cfg.OWNER_NAME);
   setText("owner-tagline", cfg.OWNER_TAGLINE);
   const mail = document.getElementById("owner-mail");
   if (mail && cfg.OWNER_EMAIL) mail.href = "mailto:" + cfg.OWNER_EMAIL;
@@ -133,7 +132,7 @@ async function load() {
   }
   // Aperçu de l'espace privé : la page devient modifiable sur place
   if (new URLSearchParams(location.search).has("edition")) {
-    const { startEdition } = await import("./edition.js?v=6");
+    const { startEdition } = await import("./edition.js?v=11");
     startEdition("index", (state) => applySettings(state, true));
     return;
   }

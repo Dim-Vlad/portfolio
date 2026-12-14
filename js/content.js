@@ -76,9 +76,26 @@ export function telNumber(s) {
   return String(s || "").replace(/[^\d+]/g, "").replace(/^0(?=[1-9])/, "+33");
 }
 
+/* Nom du titre d'accueil : la partie avant la première virgule */
+export function nameOnly(text) {
+  return String(text || "").split(",")[0].trim();
+}
+
+/* Titre d'accueil : seul le nom prend la police manuscrite en dégradé, la suite reste normale */
+export function renderHeadline(el, text) {
+  if (!el || !text) return;
+  const name = nameOnly(text);
+  const grad = Object.assign(document.createElement("span"), { className: "grad", textContent: name });
+  el.replaceChildren(grad, String(text).trim().slice(name.length));
+}
+
 /* ---------- Coordonnées et identité : complètent config.js ---------- */
 export function applyConfig(cfg, { hero, contact } = {}) {
-  if (hero) Object.assign(cfg, { OWNER_NAME: hero.name, OWNER_ROLE: hero.role, OWNER_TAGLINE: hero.tagline });
+  // « Dimitri Garrigues, développeur web à Toulon » : le titre garde la phrase entière,
+  // l'en-tête, le pied de page et la fenêtre contact n'affichent que le nom (avant la virgule)
+  if (hero) Object.assign(cfg, {
+    OWNER_HEADLINE: hero.name, OWNER_NAME: nameOnly(hero.name), OWNER_TAGLINE: hero.tagline,
+  });
   if (contact)
     Object.assign(cfg, {
       OWNER_EMAIL: contact.email,
@@ -100,7 +117,6 @@ export function renderHero(hero) {
   set("hero-available-text", hero.availability);
   set("hero-hello", hero.hello);
   set("owner-tagline", hero.tagline);
-  set("owner-role", hero.role);
   set("hero-cta-1", hero.cta1);
   set("hero-cta-2", hero.cta2);
   set("stat-projects-label", hero.statProjects);
@@ -194,14 +210,37 @@ function planHTML(g, p, at, id, edit) {
 /* ---------- À propos et parcours ---------- */
 export const DEFAULT_BADGES = ["Autodidacte", "Applications web", "Sites sur mesure", "Outils métier", "Flutter / Mobile"];
 
+/* « Comment je travaille » : un point = une carte. L'ancien format (une liste « - … »
+   dans un seul paragraphe) est découpé en un point par élément de liste. */
+function splitPoints(paragraphs) {
+  return paragraphs.flatMap((p) => String(p).trim().startsWith("- ")
+    ? p.split(/(?:^|\n|(?<=[.!?…]))\s*-\s+/).map((t) => t.trim()).filter(Boolean)
+    : [p]);
+}
+
+/* « Intitulé : description » → intitulé en gras sur sa ligne (les « : » restent dans le texte) */
+function pointHTML(text) {
+  const m = String(text).match(/^([^:\n]{1,48}?)\s*:\s+([\s\S]+)$/);
+  if (!m) return esc(text).replace(/\n/g, "<br>");
+  return `<strong class="how-label">${esc(m[1])}<span class="how-colon"> :</span></strong> ${esc(m[2]).replace(/\n/g, "<br>")}`;
+}
+
 /* Contenu enregistré, ou celui de config.js tant que rien n'est enregistré */
 export function aboutData(settings, cfg) {
   const about = settings.about || {};
   const parcours = settings.parcours || {};
   const pick = (v, fallback) => (Array.isArray(v) && v.length ? v : fallback || []);
   return {
-    about: { paragraphs: pick(about.paragraphs, cfg.OWNER_ABOUT), badges: pick(about.badges, DEFAULT_BADGES) },
-    parcours: { facts: pick(parcours.facts, cfg.OWNER_FACTS) },
+    about: {
+      title: about.title ?? "Comment je travaille",
+      paragraphs: splitPoints(pick(about.paragraphs, cfg.OWNER_ABOUT)),
+      badges: pick(about.badges, DEFAULT_BADGES),
+    },
+    parcours: {
+      title: parcours.title ?? "Parcours",
+      text: parcours.text ?? cfg.OWNER_PARCOURS ?? "",
+      facts: pick(parcours.facts, cfg.OWNER_FACTS),
+    },
   };
 }
 
@@ -210,9 +249,20 @@ export function renderAbout({ about, parcours }, edit = false) {
   const paragraphs = about.paragraphs.length || !edit ? about.paragraphs : [""];
   const badges = about.badges.length || !edit ? about.badges : [""];
   if (textEl) {
-    textEl.innerHTML = paragraphs.map((p, i) => `<p${ed(edit, `about.paragraphs.${i}`, "Paragraphe", "para")}>${esc(p).replace(/\n/g, "<br>")}</p>`).join("") +
+    textEl.innerHTML =
+      (about.title || edit ? `<h3 class="how-title"${ed(edit, "about.title", "Titre (ex. Comment je travaille)")}>${esc(about.title)}</h3>` : "") +
+      `<div class="how-grid">${paragraphs.map((p, i) =>
+        `<p class="how-card"${ed(edit, `about.paragraphs.${i}`, "Intitulé : description", "para")}>${pointHTML(p)}</p>`).join("")}</div>` +
       (badges.length
         ? `<div class="badges">${badges.map((b, i) => `<span class="badge"${ed(edit, `about.badges.${i}`, "Compétence", "item")}>${esc(b)}</span>`).join("")}</div>`
+        : "");
+  }
+  // Titre et texte libre de la carte « Parcours » (paragraphes séparés par une ligne vide)
+  const headEl = document.getElementById("about-parcours");
+  if (headEl) {
+    headEl.innerHTML = `<h3${ed(edit, "parcours.title", "Titre de la carte")}>${esc(parcours.title)}</h3>` +
+      (parcours.text.trim() || edit
+        ? `<div class="about-story-text"${ed(edit, "parcours.text", "Votre parcours en quelques paragraphes", "rich")}>${rich(parcours.text)}</div>`
         : "");
   }
   const factsEl = document.getElementById("about-facts");
@@ -265,7 +315,6 @@ export function readHero(doc, cfg) {
     availability: get("hero-available-text"),
     hello: get("hero-hello"),
     name: cfg.OWNER_NAME,
-    role: cfg.OWNER_ROLE,
     tagline: cfg.OWNER_TAGLINE,
     cta1: get("hero-cta-1"),
     cta2: get("hero-cta-2"),

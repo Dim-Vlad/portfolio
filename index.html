@@ -67,7 +67,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/style.css?v=11" />
   <link rel="icon" type="image/svg+xml" href="dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
@@ -92,9 +92,8 @@
   <section class="hero nav-arrive">
     <div class="container">
       <span class="hero-eyebrow" id="hero-available"><span class="dot"></span> <span id="hero-available-text">Disponible pour de nouveaux projets</span></span>
-      <h1><span id="hero-hello">Bonjour, je suis</span> <span class="grad" id="owner-name">Dimitri Garrigues</span></h1>
+      <h1><span id="hero-hello">Bonjour, je suis</span> <span id="owner-name"><span class="grad">Dimitri Garrigues</span></span></h1>
       <p class="lead" id="owner-tagline">Je conçois des applications et des sites sur mesure.</p>
-      <p class="lead" id="owner-role" style="font-weight:600;color:var(--text)"></p>
       <div class="hero-cta">
         <a class="btn btn-primary" id="hero-cta-1" href="#devis">Demander un devis</a>
         <a class="btn btn-ghost" id="hero-cta-2" href="#projets">Découvrir mes projets</a>
@@ -117,12 +116,17 @@
     </div>
     <div class="about-grid">
       <img class="about-portrait" src="img/portrait.jpeg" alt="Portrait de Dimitri Garrigues" width="180" height="240" />
-      <div class="about-text" id="about-text">
-        <!-- paragraphes injectés depuis config.js -->
+      <!-- Contenu de secours : remplacé par celui enregistré dans l'espace privé -->
+      <div class="about-story" id="about-parcours">
+        <h3>Parcours</h3>
+        <div class="about-story-text">
+          <p>Je m'appelle Dimitri, j'habite à Toulon et je suis développeur web.</p>
+          <p>Pendant plus de 13 ans, j'ai travaillé au service du public, au contact quotidien des particuliers, des commerçants et des professionnels de la région. J'y ai appris l'essentiel : écouter, être fiable, et tenir mes engagements.</p>
+          <p>Passionné d'informatique depuis toujours, j'ai fait de cette passion mon métier en me formant au développement web. Je crée aujourd'hui des sites et des outils sur mesure, et je dépanne aussi les ordinateurs de ceux qui en ont besoin.</p>
+          <p>Je suis également président d'un club de volley-ball de la région. Je connais donc de l'intérieur la réalité d'une association : des bénévoles qui manquent de temps, des inscriptions à gérer, des partenaires à valoriser, et un site qui doit pouvoir se mettre à jour sans être informaticien.</p>
+        </div>
       </div>
       <aside class="about-card">
-        <h3>Parcours</h3>
-        <!-- Contenu de secours : remplacé par celui enregistré dans l'espace privé -->
         <div id="about-facts">
           <div class="fact"><span class="fact-ico">🎓</span><div><div class="fact-label">STUDI — Graduate Développeur Flutter</div><div class="fact-value">2024 – 2029</div></div></div>
           <div class="fact"><span class="fact-ico">🚀</span><div><div class="fact-label">Parcours</div><div class="fact-value">Développeur web</div></div></div>
@@ -131,6 +135,8 @@
         <button class="btn btn-primary js-contact" type="button">Me contacter</button>
       </aside>
     </div>
+    <!-- Ma façon de travailler : paragraphes injectés depuis l'espace privé -->
+    <div class="about-text about-how" id="about-text"></div>
   </section>
 
   <!-- Projets -->
@@ -149,7 +155,7 @@
       </div>
     </div>
     <!-- Contenu de secours (visible sans JavaScript et par les moteurs de recherche) :
-         remplacé au chargement par les projets à jour de la base. À recopier si un projet change. -->
+        remplacé au chargement par les projets à jour de la base. À recopier si un projet change. -->
     <div class="grid" id="grid">
       <article class="card is-clickable is-featured">
         <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1793573063758-9onnwc.png" alt="Volley Ball Ollioulais" loading="lazy"></div><span class="card-featured">À la une</span></div>
@@ -545,10 +551,10 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-  <script src="js/config.js?v=6"></script>
-  <script src="js/data.js?v=6"></script>
-  <script src="js/nav.js?v=6"></script>
-  <script src="js/devis.js?v=6"></script>
-  <script type="module" src="js/public.js?v=6"></script>
+  <script src="js/config.js?v=11"></script>
+  <script src="js/data.js?v=11"></script>
+  <script src="js/nav.js?v=11"></script>
+  <script src="js/devis.js?v=11"></script>
+  <script type="module" src="js/public.js?v=11"></script>
 </body>
 </html>
