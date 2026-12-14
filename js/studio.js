@@ -241,24 +241,33 @@ const back = () => btn("← Retour", () => select(null), "st-back");
 
 const PANELS = {
   general() {
-    if (LEGAL_PAGES[page]) return [
-      ...heading(LEGAL_PAGES[page], "Cliquez sur un titre ou un texte de l'aperçu pour le modifier. Cliquez sur une rubrique pour la déplacer ou la supprimer."),
-      btn("Titre et date de mise à jour", () => { api?.reveal("h1"); select(`legalpart:${page}`); }),
-      btn("+ Ajouter une rubrique à la fin", () => addRubric(page, state.legaux[page].sections.length), "btn btn-primary st-wide"),
-    ];
-    const jumps = [["Accueil", ".hero", "hero"], ["À propos", "#apropos", "section:apropos"], ["Projets", "#projets", "section:projets"],
-      ["Tarifs", "#tarifs", "section:tarifs"], ["Demande de devis", "#devis", "devis"]];
+    // Raccourcis : [libellé, page, élément à montrer, sélection]
+    const home = [["Accueil", ".hero", "hero"], ["À propos", "#apropos", "section:apropos"], ["Projets", "#projets", "section:projets"],
+      ["Tarifs", "#tarifs", "section:tarifs"], ["Demande de devis", "#devis", "devis"]].map(([l, t, s]) => [l, "index", t, s]);
+    const legal = LEGAL_IDS.map((id) => [LEGAL_PAGES[id], id, "h1", null]);
+    const jumps = (list) => h("div", { class: "st-jumps" }, list.map(([label, name, target, sel]) =>
+      btn(label, () => goTo(name, target, sel), name === page && LEGAL_PAGES[name] ? "btn btn-primary" : "btn btn-ghost")));
+    const intro = LEGAL_PAGES[page]
+      ? [
+        ...heading(LEGAL_PAGES[page], "Cliquez sur un titre ou un texte de l'aperçu pour le modifier. Cliquez sur une rubrique pour la déplacer ou la supprimer."),
+        btn("Titre et date de mise à jour", () => { api?.reveal("h1"); select(`legalpart:${page}`); }),
+        btn("+ Ajouter une rubrique à la fin", () => addRubric(page, state.legaux[page].sections.length), "btn btn-primary st-wide"),
+      ]
+      : [
+        ...heading("Modifier le site"),
+        h("ol", { class: "st-steps" },
+          h("li", {}, "Cliquez sur un texte de l'aperçu et modifiez-le directement."),
+          h("li", {}, "Cliquez sur une carte ou un bloc : ses réglages s'affichent ici."),
+          h("li", {}, "« Publier » met vos modifications en ligne. D'ici là, elles sont gardées sur cet appareil."),
+        ),
+      ];
     return [
-      ...heading("Modifier le site"),
-      h("ol", { class: "st-steps" },
-        h("li", {}, "Cliquez sur un texte de l'aperçu et modifiez-le directement."),
-        h("li", {}, "Cliquez sur une carte ou un bloc : ses réglages s'affichent ici."),
-        h("li", {}, "« Publier » met vos modifications en ligne. D'ici là, elles sont gardées sur cet appareil."),
-      ),
-      h("p", { class: "st-label" }, "Aller à"),
-      h("div", { class: "st-jumps" }, jumps.map(([label, target, sel]) =>
-        btn(label, () => { api?.reveal(target); select(sel); }))),
-      btn("📇 Coordonnées et réseaux", () => select("contact"), "btn btn-ghost st-wide"),
+      ...intro,
+      h("p", { class: "st-label" }, "Page d'accueil"),
+      jumps(home),
+      btn("📇 Coordonnées et réseaux", () => goTo("index", null, "contact"), "btn btn-ghost st-wide"),
+      h("p", { class: "st-label" }, "Pages légales"),
+      jumps(legal),
     ];
   },
 
@@ -621,13 +630,19 @@ async function publish() {
   }
 }
 
+/* Raccourci du panneau : change de page si besoin, puis montre l'élément */
+function goTo(name, reveal, sel) {
+  if (name !== page) return showPage(name, { reveal, sel });
+  if (reveal) api?.reveal(reveal);
+  select(sel);
+}
+
 /* ---------- Ouverture / fermeture ---------- */
 function showPage(name, todo = null) {
   page = name;
   api = null;
   pending = todo;
   selected = null;
-  document.querySelectorAll("#st-pages button").forEach((b) => b.classList.toggle("is-on", b.dataset.page === name));
   $("st-frame").src = `${PAGES[name]}?edition`;
   renderPanel();
 }
@@ -687,9 +702,6 @@ export function setupStudio(tools) {
     selected = null;
     update();
   });
-  document.querySelectorAll("#st-pages button").forEach((b) => b.addEventListener("click", () => {
-    if (b.dataset.page !== page) showPage(b.dataset.page);
-  }));
   document.querySelectorAll("#st-device button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#st-device button").forEach((x) => x.classList.toggle("is-on", x === b));
     $("studio").classList.toggle("is-mobile", b.dataset.device === "mobile");
