@@ -11,8 +11,8 @@ import {
   uploadImage,
   uploadDownload,
 } from "./supabase-client.js";
-import { esc, youtubeId } from "./public.js?v=5";
-import { setupStudio } from "./studio.js?v=5";
+import { esc, youtubeId } from "./public.js?v=6";
+import { setupStudio } from "./studio.js?v=6";
 
 const $ = (id) => document.getElementById(id);
 const authView = $("auth-view");

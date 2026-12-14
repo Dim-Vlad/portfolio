@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
   <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
@@ -48,7 +48,9 @@
         <button type="button" class="chip" data-studio="index#tarifs:section:tarifs">Tarifs</button>
         <button type="button" class="chip" data-studio="index#devis:devis">Demande de devis</button>
         <button type="button" class="chip" data-studio="index:contact">Coordonnées</button>
-        <button type="button" class="chip" data-studio="legal#mentions:legalpart:mentions">Mentions légales</button>
+        <button type="button" class="chip" data-studio="mentions">Mentions légales</button>
+        <button type="button" class="chip" data-studio="confidentialite">Confidentialité</button>
+        <button type="button" class="chip" data-studio="cgv">CGV</button>
       </div>
 
       <div class="section-head">
@@ -203,7 +205,9 @@
     <header class="st-bar">
       <div class="st-seg" id="st-pages" role="group" aria-label="Page">
         <button type="button" data-page="index" class="is-on">Page d'accueil</button>
-        <button type="button" data-page="legal">Mentions légales</button>
+        <button type="button" data-page="mentions">Mentions légales</button>
+        <button type="button" data-page="confidentialite">Confidentialité</button>
+        <button type="button" data-page="cgv">CGV</button>
       </div>
       <div class="st-seg" id="st-device" role="group" aria-label="Taille de l'aperçu">
         <button type="button" data-device="desktop" class="is-on" title="Ordinateur">🖥️<span> Ordinateur</span></button>
@@ -233,8 +237,8 @@
     });
     obs.observe(document.getElementById("dash-view"), { attributes: true, attributeFilter: ["style"] });
   </script>
-  <script src="js/config.js?v=5"></script>
-  <script src="js/data.js?v=5"></script>
-  <script type="module" src="js/admin.js?v=5"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/data.js?v=6"></script>
+  <script type="module" src="js/admin.js?v=6"></script>
 </body>
 </html>

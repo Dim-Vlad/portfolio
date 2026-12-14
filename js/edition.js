@@ -8,6 +8,7 @@
    ici, on ne fait que les afficher et signaler les modifications.
    Rien n'est enregistré depuis cette page.
    ========================================================= */
+import { linkMarkup } from "./content.js?v=6";
 
 /* Textes fixes de la page d'accueil : sélecteur, chemin dans les données, texte d'aide */
 const STATIC = [
@@ -82,10 +83,10 @@ export function startEdition(pageName, apply) {
     contact(open) {
       document.getElementById("contact-modal")?.classList.toggle("open", open);
     },
-    command(cmd) {
+    command(cmd, value) {
       const el = document.activeElement?.closest("[data-edit]");
       if (!el || !["inline", "rich"].includes(el.dataset.mode)) return false;
-      document.execCommand(cmd);
+      document.execCommand(cmd, false, value);
       el.dispatchEvent(new Event("input", { bubbles: true }));
       return true;
     },
@@ -177,6 +178,7 @@ function inlineText(node) {
   if (node.nodeType !== Node.ELEMENT_NODE) return "";
   if (node.tagName === "BR") return "\n";
   const t = [...node.childNodes].map(inlineText).join("");
+  if (node.tagName === "A") return linkMarkup(t, node.getAttribute("href"));
   return (node.tagName === "STRONG" || node.tagName === "B") && t.trim() ? `**${t.trim()}**` : t;
 }
 

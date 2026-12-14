@@ -2,7 +2,7 @@
    Page publique : rendu de la grille, filtres, recherche
    ========================================================= */
 import { fetchProjects, fetchSettings } from "./supabase-client.js";
-import { esc, applyConfig, renderHero, renderSections, renderTarifs, renderAbout, aboutData } from "./content.js?v=5";
+import { esc, applyConfig, renderHero, renderSections, renderTarifs, renderAbout, aboutData } from "./content.js?v=6";
 export { esc };
 
 const cfg = window.PORTFOLIO_CONFIG || {};
@@ -65,8 +65,10 @@ export function renderContact() {
 
   // vCard
   const vc = document.getElementById("contact-vcard");
-  if (cfg.OWNER_VCARD) vc.href = cfg.OWNER_VCARD;
-  vc.style.display = cfg.OWNER_VCARD ? "" : "none";
+  if (vc) {
+    if (cfg.OWNER_VCARD) vc.href = cfg.OWNER_VCARD;
+    vc.style.display = cfg.OWNER_VCARD ? "" : "none";
+  }
 }
 
 export function setupContact() {
@@ -110,7 +112,8 @@ function applySettings(settings, edit = false) {
 async function load() {
   hydrateHero();
   setupContact();
-  showSkeletons();
+  const staticCards = grid.querySelector(".card") ? grid.innerHTML : "";
+  if (!staticCards) showSkeletons();
   let settings = {};
   try {
     settings = await fetchSettings();
@@ -125,11 +128,12 @@ async function load() {
     updateStats();
   } catch (e) {
     console.error(e);
-    grid.innerHTML = errorState(e.message);
+    // Base indisponible : on garde les projets écrits dans le HTML s'il y en a
+    if (!staticCards) grid.innerHTML = errorState(e.message);
   }
   // Aperçu de l'espace privé : la page devient modifiable sur place
   if (new URLSearchParams(location.search).has("edition")) {
-    const { startEdition } = await import("./edition.js?v=5");
+    const { startEdition } = await import("./edition.js?v=6");
     startEdition("index", (state) => applySettings(state, true));
     return;
   }

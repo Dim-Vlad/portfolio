@@ -8,20 +8,27 @@
    ========================================================= */
 import { fetchSettings, saveSetting, uploadImage } from "./supabase-client.js";
 import {
-  OTHER_PROJECT, aboutData, devisChoices, projectLabel,
+  LEGAL_PAGES, OTHER_PROJECT, aboutData, devisChoices, projectLabel,
   readContact, readHero, readLegal, readSections, readTarifs,
-} from "./content.js?v=5";
+} from "./content.js?v=6";
 
 const cfg = window.PORTFOLIO_CONFIG || {};
-const KEYS = ["hero", "sections", "about", "parcours", "tarifs", "contact", "legal"];
+// « legaux » : mentions légales, confidentialité et CGV (l'ancien réglage « legal » n'est plus utilisé)
+const KEYS = ["hero", "sections", "about", "parcours", "tarifs", "contact", "legaux"];
+const LEGAL_IDS = Object.keys(LEGAL_PAGES);
 // Adresses des pages du site, à partir de ce fichier (js/) : elles ne dépendent pas
 // de l'adresse sous laquelle l'espace privé est ouvert
 const PAGES = {
   index: new URL("../index.html", import.meta.url).href,
-  legal: new URL("../mentions-legales.html", import.meta.url).href,
+  mentions: new URL("../mentions-legales.html", import.meta.url).href,
+  confidentialite: new URL("../confidentialite.html", import.meta.url).href,
+  cgv: new URL("../cgv.html", import.meta.url).href,
 };
 // Élément propre à chaque page : sert à vérifier que la bonne page a été lue
-const MARKS = { index: "#tarifs-content", legal: "#legal-content" };
+const MARKS = {
+  index: "#tarifs-content",
+  ...Object.fromEntries(LEGAL_IDS.map((id) => [id, `#legal-content[data-legal="${id}"]`])),
+};
 const DRAFT = "dg-studio-brouillon";
 const $ = (id) => document.getElementById(id);
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -99,8 +106,10 @@ function normalizeTarifs(t) {
 }
 
 async function loadContent() {
-  const [settings, index, legal] = await Promise.all([fetchSettings(), page$("index"), page$("legal")]);
+  const [settings, index, ...legalDocs] = await Promise.all([fetchSettings(), page$("index"), ...LEGAL_IDS.map(page$)]);
   const about = aboutData(settings, cfg);
+  // Une page jamais publiée depuis l'espace privé se lit dans son fichier HTML
+  const legaux = Object.fromEntries(LEGAL_IDS.map((id, i) => [id, settings.legaux?.[id] || readLegal(legalDocs[i])]));
   return {
     hero: settings.hero || readHero(index, cfg),
     sections: settings.sections || readSections(index),
@@ -108,7 +117,7 @@ async function loadContent() {
     parcours: about.parcours,
     tarifs: settings.tarifs ? normalizeTarifs(settings.tarifs) : readTarifs(index),
     contact: settings.contact || readContact(cfg),
-    legal: settings.legal || readLegal(legal),
+    legaux,
   };
 }
 async function page$(name) {
@@ -232,10 +241,13 @@ const back = () => btn("← Retour", () => select(null), "st-back");
 
 const PANELS = {
   general() {
-    const jumps = page === "index"
-      ? [["Accueil", ".hero", "hero"], ["À propos", "#apropos", "section:apropos"], ["Projets", "#projets", "section:projets"],
-        ["Tarifs", "#tarifs", "section:tarifs"], ["Demande de devis", "#devis", "devis"]]
-      : [["Mentions légales", "#mentions", "legalpart:mentions"], ["Confidentialité", "#confidentialite", "legalpart:confidentialite"]];
+    if (LEGAL_PAGES[page]) return [
+      ...heading(LEGAL_PAGES[page], "Cliquez sur un titre ou un texte de l'aperçu pour le modifier. Cliquez sur une rubrique pour la déplacer ou la supprimer."),
+      btn("Titre et date de mise à jour", () => { api?.reveal("h1"); select(`legalpart:${page}`); }),
+      btn("+ Ajouter une rubrique à la fin", () => addRubric(page, state.legaux[page].sections.length), "btn btn-primary st-wide"),
+    ];
+    const jumps = [["Accueil", ".hero", "hero"], ["À propos", "#apropos", "section:apropos"], ["Projets", "#projets", "section:projets"],
+      ["Tarifs", "#tarifs", "section:tarifs"], ["Demande de devis", "#devis", "devis"]];
     return [
       ...heading("Modifier le site"),
       h("ol", { class: "st-steps" },
@@ -246,7 +258,7 @@ const PANELS = {
       h("p", { class: "st-label" }, "Aller à"),
       h("div", { class: "st-jumps" }, jumps.map(([label, target, sel]) =>
         btn(label, () => { api?.reveal(target); select(sel); }))),
-      page === "index" ? btn("📇 Coordonnées et réseaux", () => select("contact"), "btn btn-ghost st-wide") : null,
+      btn("📇 Coordonnées et réseaux", () => select("contact"), "btn btn-ghost st-wide"),
     ];
   },
 
@@ -445,26 +457,33 @@ const PANELS = {
   },
 
   legalpart(id) {
-    const part = state.legal[id];
-    titleOf = () => part.title;
+    const part = state.legaux[id];
+    if (!part) return PANELS.general();
+    titleOf = () => part.title || LEGAL_PAGES[id];
     return [
-      back(), ...heading("", "Cliquez sur un titre ou un texte de l'aperçu pour le modifier."),
+      back(), ...heading("", "Le titre et la date de mise à jour se modifient dans l'aperçu. Laissez la date vide pour la masquer."),
       btn("+ Ajouter une rubrique à la fin", () => addRubric(id, part.sections.length), "btn btn-primary st-wide"),
     ];
   },
 
   legal(arg) {
     const [id, si] = [arg.split(".")[0], +arg.split(".")[1]];
-    const list = state.legal[id]?.sections;
+    const list = state.legaux[id]?.sections;
     const s = list?.[si];
     if (!s) return PANELS.general();
     titleOf = () => s.title || "Rubrique sans titre";
-    const cmd = (c) => () => { if (!api?.command(c)) toast("Cliquez d'abord dans le texte de la rubrique.", ""); };
+    const cmd = (c, value) => { if (!api?.command(c, value)) toast("Cliquez d'abord dans le texte de la rubrique.", ""); };
+    const keep = { onmousedown: (e) => e.preventDefault() };
     return [
       back(), ...heading("", "Entrée crée un nouveau paragraphe. Les adresses web, emails et numéros de téléphone deviennent des liens automatiquement."),
       h("div", { class: "st-row" },
-        btn("Gras", cmd("bold"), "btn btn-ghost", { onmousedown: (e) => e.preventDefault() }),
-        btn("Liste à puces", cmd("insertUnorderedList"), "btn btn-ghost", { onmousedown: (e) => e.preventDefault() })),
+        btn("Gras", () => cmd("bold"), "btn btn-ghost", keep),
+        btn("Liste à puces", () => cmd("insertUnorderedList"), "btn btn-ghost", keep),
+        btn("Lien", () => {
+          const url = prompt("Adresse du lien : une page du site (ex. cgv.html), https://…, ou mailto:…");
+          if (url?.trim()) cmd("createLink", url.trim());
+        }, "btn btn-ghost", keep)),
+      hint("Pour un lien : sélectionnez d'abord le texte dans l'aperçu, puis cliquez sur « Lien »."),
       hint("Tout texte de la forme [À COMPLÉTER …] est surligné en jaune sur le site."),
       h("div", { class: "st-row" },
         btn("↑ Monter", () => moveRubric(id, si, -1), "btn btn-ghost", { disabled: si === 0 }),
@@ -496,7 +515,7 @@ function rows(list, label, { onFocus } = {}) {
       btn("✕", () => { list.splice(i, 1); update(); }, "st-icon st-danger", { title: "Supprimer" }))));
 }
 
-/* ---------- Opérations sur les tarifs et les mentions ---------- */
+/* ---------- Opérations sur les tarifs et les pages légales ---------- */
 function newPlan(g) {
   const name = "Nouvelle formule";
   return {
@@ -541,12 +560,12 @@ function movePlan(gi, pi, step) {
   update();
 }
 function addRubric(id, at) {
-  state.legal[id].sections.splice(at, 0, { title: "", text: "" });
+  state.legaux[id].sections.splice(at, 0, { title: "", text: "" });
   selected = `legal:${id}.${at}`;
-  update({ focus: `legal.${id}.sections.${at}.title` });
+  update({ focus: `legaux.${id}.sections.${at}.title` });
 }
 function moveRubric(id, i, step) {
-  const list = state.legal[id].sections;
+  const list = state.legaux[id].sections;
   list.splice(i + step, 0, list.splice(i, 1)[0]);
   selected = `legal:${id}.${i + step}`;
   update();
@@ -564,10 +583,11 @@ function problem(c) {
     for (const [j, p] of g.plans.entries())
       if (!p.name.trim()) return at("index", `plan:${i}.${j}`, `tarifs.groups.${i}.plans.${j}.name`, "Une formule n'a pas de nom.");
   }
-  for (const id of ["mentions", "confidentialite"]) {
-    if (!c.legal[id].title.trim()) return at("legal", `legalpart:${id}`, `legal.${id}.title`, "Un titre des mentions légales est vide.");
-    for (const [i, s] of c.legal[id].sections.entries())
-      if (!s.text.trim()) return at("legal", `legal:${id}.${i}`, `legal.${id}.sections.${i}.text`, "Une rubrique des mentions légales est vide.");
+  for (const id of LEGAL_IDS) {
+    const name = LEGAL_PAGES[id];
+    if (!c.legaux[id].title.trim()) return at(id, `legalpart:${id}`, `legaux.${id}.title`, `Le titre de la page « ${name} » est vide.`);
+    for (const [i, s] of c.legaux[id].sections.entries())
+      if (!s.text.trim()) return at(id, `legal:${id}.${i}`, `legaux.${id}.sections.${i}.text`, `Une rubrique de la page « ${name} » est vide.`);
   }
   return null;
 }
@@ -627,6 +647,11 @@ async function open(name, todo) {
     if (b?.tagName === "BUTTON") b.disabled = false;
   }
   const draft = JSON.parse(localStorage.getItem(DRAFT) || "null");
+  if (draft) {
+    // Brouillon d'une version précédente de l'espace privé
+    delete draft.state.legal;
+    draft.state.legaux ||= clone(base.legaux);
+  }
   if (draft && !same(clean(draft.state), base)) {
     const when = new Date(draft.at).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" });
     if (confirm(`Vous avez des modifications non publiées (${when}). Les reprendre ?`)) state = draft.state;

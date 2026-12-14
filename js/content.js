@@ -23,9 +23,30 @@ function link(t) {
   return `<a href="${esc(href)}">${esc(t)}</a>`;
 }
 
+/* Lien dont le texte diffère de l'adresse : [texte](adresse) */
+const MDLINK = /(\[[^\]\n]+\]\([^()\s]+\))/;
+const AUTOLINK = new RegExp(`^${LINK.source}$`);
+
+function safeHref(href) {
+  return /^(https?:|mailto:|tel:|#|[\w-]+\.html\b)/i.test(href) ? href : "#";
+}
+
+/* Écriture d'un lien de la page : les adresses, emails et téléphones visibles redeviennent des liens tout seuls */
+export function linkMarkup(text, href) {
+  const t = text.trim();
+  if (!t || !href || AUTOLINK.test(t)) return text;
+  return `[${t}](${href})`;
+}
+
 export function inline(text) {
   return String(text ?? "").trim()
-    .split(LINK).map((t, i) => (i % 2 ? link(t) : esc(t))).join("")
+    .split(MDLINK).map((part, j) => {
+      if (j % 2) {
+        const [, t, href] = part.match(/^\[(.+)\]\((.+)\)$/);
+        return `<a href="${esc(safeHref(href))}">${esc(t)}</a>`;
+      }
+      return part.split(LINK).map((t, i) => (i % 2 ? link(t) : esc(t))).join("");
+    }).join("")
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
     .replace(/\[À COMPLÉTER[^\]]*\]/g, "<mark>$&</mark>")
     .replace(/\r?\n/g, "<br>");
@@ -205,20 +226,21 @@ export function renderAbout({ about, parcours }, edit = false) {
 }
 
 /* ---------- Mentions légales ---------- */
-export function legalHTML(legal, edit = false) {
-  return ["mentions", "confidentialite"]
-    .map((id) => {
-      const part = legal[id];
-      const head = `<h1 id="${id}"${ed(edit, `legal.${id}.title`, "Titre")}>${esc(part.title)}</h1>`;
-      if (!edit)
-        return head + part.sections.map((s) => (s.title ? `<h2>${esc(s.title)}</h2>` : "") + rich(s.text)).join("");
-      return `<div${sel(true, `legalpart:${id}`)}>${head}</div>` +
-        part.sections.map((s, i) => `<div class="legal-rub"${sel(true, `legal:${id}.${i}`)}>
-          <h2${ed(true, `legal.${id}.sections.${i}.title`, "Titre de la rubrique (facultatif)")}>${esc(s.title)}</h2>
-          <div${ed(true, `legal.${id}.sections.${i}.text`, "Texte de la rubrique", "rich")}>${rich(s.text)}</div>
-        </div>`).join("");
-    })
-    .join("");
+/* Pages légales (mentions, confidentialité, CGV) : une page = { title, updated, sections } */
+export const LEGAL_PAGES = { mentions: "Mentions légales", confidentialite: "Confidentialité", cgv: "CGV" };
+
+export function legalHTML(id, part, edit = false) {
+  const head = `<h1${ed(edit, `legaux.${id}.title`, "Titre")}>${esc(part.title)}</h1>` +
+    (part.updated || edit
+      ? `<p class="updated"${ed(edit, `legaux.${id}.updated`, "Date de mise à jour (facultatif)")}>${esc(part.updated)}</p>`
+      : "");
+  if (!edit)
+    return head + part.sections.map((s) => (s.title ? `<h2>${esc(s.title)}</h2>` : "") + rich(s.text)).join("");
+  return `<div${sel(true, `legalpart:${id}`)}>${head}</div>` +
+    part.sections.map((s, i) => `<div class="legal-rub"${sel(true, `legal:${id}.${i}`)}>
+      <h2${ed(true, `legaux.${id}.sections.${i}.title`, "Titre de la rubrique (facultatif)")}>${esc(s.title)}</h2>
+      <div${ed(true, `legaux.${id}.sections.${i}.text`, "Texte de la rubrique", "rich")}>${rich(s.text)}</div>
+    </div>`).join("");
 }
 
 /* ---------- Lecture du contenu d'origine (espace privé) ---------- */
@@ -227,6 +249,7 @@ function toText(node) {
   if (node.nodeType !== Node.ELEMENT_NODE) return "";
   if (node.tagName === "BR") return "\n";
   const t = [...node.childNodes].map(toText).join("");
+  if (node.tagName === "A") return linkMarkup(t, node.getAttribute("href"));
   return node.tagName === "STRONG" ? `**${t}**` : t;
 }
 function textOf(el) {
@@ -305,19 +328,20 @@ export function readTarifs(doc) {
 }
 
 export function readLegal(doc) {
-  const legal = {};
-  let part, section;
+  const part = { title: "", updated: "", sections: [] };
+  let section = null;
   for (const el of doc.getElementById("legal-content")?.children || []) {
     if (el.tagName === "H1") {
-      legal[el.id] = part = { title: textOf(el), sections: [] };
-      section = null;
+      part.title = textOf(el);
+    } else if (el.matches("p.updated")) {
+      part.updated = textOf(el);
     } else if (el.tagName === "H2") {
       part.sections.push((section = { title: textOf(el), text: "" }));
     } else {
       if (!section) part.sections.push((section = { title: "", text: "" }));
-      // Une liste suit directement la phrase qui l'introduit
-      section.text += (section.text ? (el.tagName === "UL" ? "\n" : "\n\n") : "") + textOf(el);
+      // Blocs séparés par une ligne vide, comme les relit l'aperçu modifiable
+      section.text += (section.text ? "\n\n" : "") + textOf(el);
     }
   }
-  return legal;
+  return part;
 }

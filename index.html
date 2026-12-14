@@ -3,13 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dimitri Garrigues — Portfolio</title>
-  <meta name="description" content="Portfolio de Dimitri Garrigues : applications web, sites et outils sur mesure." />
+  <title>DG-Dev | Développeur web à Toulon – Sites vitrines, associations, dépannage PC</title>
+  <meta name="description" content="Développeur web à Toulon : création de sites vitrines et de sites d'associations, maintenance, migration, dépannage et montage de PC. Devis gratuit sous 24 h." />
+  <!-- Aperçu lors d'un partage (réseaux sociaux, messageries) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DG-Dev" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:url" content="https://dg-dev.pro/" />
+  <meta property="og:title" content="DG-Dev | Développeur web à Toulon – Sites vitrines, associations, dépannage PC" />
+  <meta property="og:description" content="Développeur web à Toulon : création de sites vitrines et de sites d'associations, maintenance, migration, dépannage et montage de PC. Devis gratuit sous 24 h." />
+  <meta property="og:image" content="https://dg-dev.pro/img/dg-dev-icon.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1029" />
+  <meta property="og:image:alt" content="Logo DG-Dev" />
+  <meta name="twitter:card" content="summary" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
-  <link rel="icon" type="image/svg+xml" href="img/dg-dev-icon.svg" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="icon" type="image/svg+xml" href="dg-dev-icon.svg" />
   <link rel="alternate icon" type="image/png" href="img/dg-dev-icon.png" />
 </head>
 <body>
@@ -41,8 +53,8 @@
         <a class="btn btn-ghost" id="hero-cta-2" href="#projets">Découvrir mes projets</a>
       </div>
       <div class="hero-stats">
-        <div class="stat"><div class="num" id="stat-projects">—</div><div class="label" id="stat-projects-label">Projets réalisés</div></div>
-        <div class="stat"><div class="num" id="stat-cats">—</div><div class="label" id="stat-cats-label">Domaines</div></div>
+        <div class="stat"><div class="num" id="stat-projects">9</div><div class="label" id="stat-projects-label">Projets réalisés</div></div>
+        <div class="stat"><div class="num" id="stat-cats">5</div><div class="label" id="stat-cats-label">Domaines</div></div>
         <div class="stat"><div class="num" id="stat-free">100%</div><div class="label" id="stat-free-label">Sur mesure</div></div>
       </div>
     </div>
@@ -63,7 +75,12 @@
       </div>
       <aside class="about-card">
         <h3>Parcours</h3>
-        <div id="about-facts"><!-- faits injectés --></div>
+        <!-- Contenu de secours : remplacé par celui enregistré dans l'espace privé -->
+        <div id="about-facts">
+          <div class="fact"><span class="fact-ico">🎓</span><div><div class="fact-label">STUDI — Graduate Développeur Flutter</div><div class="fact-value">2024 – 2029</div></div></div>
+          <div class="fact"><span class="fact-ico">🚀</span><div><div class="fact-label">Parcours</div><div class="fact-value">Développeur web</div></div></div>
+          <div class="fact"><span class="fact-ico">📍</span><div><div class="fact-label">Localisation</div><div class="fact-value">Toulon (83)</div></div></div>
+        </div>
         <button class="btn btn-primary js-contact" type="button">Me contacter</button>
       </aside>
     </div>
@@ -84,7 +101,100 @@
         <input type="search" id="search" placeholder="Rechercher un projet, une techno…" aria-label="Rechercher" />
       </div>
     </div>
-    <div class="grid" id="grid"></div>
+    <!-- Contenu de secours (visible sans JavaScript et par les moteurs de recherche) :
+         remplacé au chargement par les projets à jour de la base. À recopier si un projet change. -->
+    <div class="grid" id="grid">
+      <article class="card is-clickable is-featured">
+        <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1793573063758-9onnwc.png" alt="Volley Ball Ollioulais" loading="lazy"></div><span class="card-featured">À la une</span></div>
+        <div class="card-body">
+          <div class="card-cat">Site web</div>
+          <h3><a class="card-stretch" href="projet.html?id=b8d679f9-2d1a-418c-9ccb-7a5636cef224">Volley Ball Ollioulais</a></h3>
+          <p>Site officiel du club de volley-ball d&#39;Ollioules : présentation des équipes, actualités et informations pratiques.</p>
+          <div class="tags"><span class="tag">Web</span><span class="tag">Club sportif</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable is-featured">
+        <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1793573284138-xg8ncg.png" alt="Générateur de factures" loading="lazy"></div><span class="card-featured">À la une</span></div>
+        <div class="card-body">
+          <div class="card-cat">Outil</div>
+          <h3><a class="card-stretch" href="projet.html?id=d8634941-3c4d-4371-bf18-ed7a4f25e8f3">Générateur de factures</a></h3>
+          <p>Outil pour créer et exporter des factures proprement mises en forme, directement depuis le navigateur.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">PDF</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable is-featured">
+        <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1793573083182-z4o68t.png" alt="Réservation des véhicules municipaux · Ollioules" loading="lazy"></div><span class="card-featured">À la une</span></div>
+        <div class="card-body">
+          <div class="card-cat">Application</div>
+          <h3><a class="card-stretch" href="projet.html?id=4b431fe6-7836-4281-a93e-461def4ab3dd">Réservation des véhicules municipaux · Ollioules</a></h3>
+          <p>Outil de réservation des véhicules de la mairie d&#39;Ollioules pour les associations : calendrier de disponibilité, demandes et espace association.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Collectivité</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable is-featured">
+        <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1797034534558-0ifnsd.png" alt="Time Tracker" loading="lazy"></div><span class="card-featured">À la une</span></div>
+        <div class="card-body">
+          <div class="card-cat">Logiciel</div>
+          <h3><a class="card-stretch" href="projet.html?id=b8c0ef33-7709-42c0-a078-641eece5178c">Time Tracker</a></h3>
+          <p>Suivi du temps — Application Windows de suivi du temps de travail et de facturation. Génère des factures PDF personnalisées ainsi que des factures électroniques Factur-X conformes à la réglementation française. Fonctionne 100 % hors ligne, sans compte ni dépendance.</p>
+          <div class="tags"><span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">WPF</span><span class="tag">SQLite</span><span class="tag">QuestPDF</span><span class="tag">Factur-X (CII / PDF/A-3)</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable">
+        <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1793573294466-lr7l62.png" alt="Suivi des prélèvements" loading="lazy"></div></div>
+        <div class="card-body">
+          <div class="card-cat">Outil</div>
+          <h3><a class="card-stretch" href="projet.html?id=a74b627a-bcaa-400e-9852-8f5ee782d5af">Suivi des prélèvements</a></h3>
+          <p>Tableau de bord personnel pour suivre ses prélèvements et abonnements récurrents et anticiper les échéances.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Finances</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable">
+        <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1793648637684-fi89mq.png" alt="Invitation Anniversaire" loading="lazy"></div></div>
+        <div class="card-body">
+          <div class="card-cat">Site web</div>
+          <h3><a class="card-stretch" href="projet.html?id=b485138e-d192-49b7-96cc-3f0839534605">Invitation Anniversaire</a></h3>
+          <p>Page d&#39;invitation d&#39;anniversaire animée et festive, pensée pour être partagée facilement.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Animation</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable">
+        <div style="position:relative"><div class="card-media"><img src="https://zadosrxichgfhelyrxdf.supabase.co/storage/v1/object/public/project-images/covers/1793648696035-o3jaxk.png" alt="Encodeur Arbre des mots" loading="lazy"></div></div>
+        <div class="card-body">
+          <div class="card-cat">Outil</div>
+          <h3><a class="card-stretch" href="projet.html?id=7163495a-f974-4362-9bb7-4aae304ac1db">Encodeur Arbre des mots</a></h3>
+          <p>Outil d&#39;encodage basé sur une structure en arbre des mots, avec une page de partage dédiée.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Algorithme</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable">
+        <div style="position:relative"><div class="card-media placeholder"><span>RT</span></div></div>
+        <div class="card-body">
+          <div class="card-cat">Application</div>
+          <h3><a class="card-stretch" href="projet.html?id=6f58d97f-edc5-49f0-9722-0ecdf710bada">Relais Tournée</a></h3>
+          <p>Application de gestion des tournées de relais : suivi, organisation et visualisation des points de passage. Développée en React avec authentification et base de données Supabase.</p>
+          <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Supabase</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+      <article class="card is-clickable">
+        <div style="position:relative"><div class="card-media placeholder"><span>KQ</span></div></div>
+        <div class="card-body">
+          <div class="card-cat">Jeu</div>
+          <h3><a class="card-stretch" href="projet.html?id=9ccf6359-b1bf-4d27-a787-db41b1c36048">Knight&#39;s Quest</a></h3>
+          <p>Jeu vidéo jouable directement dans le navigateur : aventure d&#39;un chevalier, rendu et logique entièrement en JavaScript.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Jeu</span></div>
+          <div class="card-links"><span class="card-cta" aria-hidden="true">Découvrir le projet <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- Tarifs -->
@@ -341,7 +451,7 @@
 
       <label class="devis-consent">
         <input type="checkbox" name="consentement" value="oui" required>
-        <span>J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande. Elles ne sont ni revendues ni utilisées à d'autres fins. <a href="mentions-legales.html#confidentialite" target="_blank">Politique de confidentialité</a> <span class="req">*</span></span>
+        <span>J'accepte que mes informations soient utilisées uniquement pour répondre à ma demande. Elles ne sont ni revendues ni utilisées à d'autres fins. <a href="confidentialite.html" target="_blank">Politique de confidentialité</a> <span class="req">*</span></span>
       </label>
 
       <div class="devis-actions">
@@ -354,11 +464,11 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-row">
-      <div>© <span id="year"></span> <span id="footer-name">DG-Dev / Dimitri Garrigues</span> — Tous droits réservés.</div>
+      <div><a class="footer-admin" href="admin.html" aria-label="Espace privé">©</a> <span id="year"></span> <span id="footer-name">DG-Dev / Dimitri Garrigues</span> — Tous droits réservés.</div>
       <div class="footer-links">
-        <a href="mailto:contact@dg-dev.pro">Contact</a>
         <a href="mentions-legales.html">Mentions légales</a>
-        <a href="admin.html">Espace privé</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="cgv.html">CGV</a>
       </div>
     </div>
   </footer>
@@ -381,7 +491,6 @@
       </div>
       <div class="modal-foot contact-foot">
         <a class="btn btn-primary js-contact-close" href="#devis">Demander un devis</a>
-        <a class="btn btn-ghost" id="contact-vcard" href="#" target="_blank" rel="noopener">⬇ Carte de visite</a>
       </div>
     </div>
   </div>
@@ -389,10 +498,10 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-  <script src="js/config.js?v=5"></script>
-  <script src="js/data.js?v=5"></script>
-  <script src="js/nav.js?v=5"></script>
-  <script src="js/devis.js?v=5"></script>
-  <script type="module" src="js/public.js?v=5"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/nav.js?v=6"></script>
+  <script src="js/devis.js?v=6"></script>
+  <script type="module" src="js/public.js?v=6"></script>
 </body>
 </html>

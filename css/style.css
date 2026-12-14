@@ -488,8 +488,10 @@ img { max-width: 100%; display: block; }
   font-size: 0.9rem;
 }
 .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.footer-links { display: flex; gap: 18px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .footer-links a:hover { color: var(--text); }
+/* Accès discret à l'espace privé : le © du pied de page */
+.footer-admin { color: inherit; text-decoration: none; cursor: default; }
 
 /* ---------------- Modal ---------------- */
 .modal-overlay {
@@ -1108,6 +1110,10 @@ section[id] { scroll-margin-top: 88px; }
 .legal li { color: var(--text-soft); margin-bottom: 6px; }
 .legal p a, .devis-consent a { color: var(--brand-2); text-decoration: underline; }
 .legal mark { background: #ffd24a; color: #141a30; padding: 1px 6px; border-radius: 4px; }
+/* Pages légales (CGV, confidentialité, mentions) */
+.legal .updated { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 28px; }
+.legal li a { color: var(--brand-2); text-decoration: underline; }
+.legal li strong, .legal p strong { color: var(--text); }
 
 /* ---------------- Navigation animée (js/nav.js) ---------------- */
 /* Trait lumineux qui suit le défilement sous l'en-tête */
