@@ -37,9 +37,14 @@ async function load() {
 }
 
 function render(p) {
-  document.title = `${p.title} — ${cfg.OWNER_NAME || "Portfolio"}`;
+  document.title = `${p.title} – ${cfg.OWNER_BRAND || "DG-Dev"}`;
   const meta = document.querySelector('meta[name="description"]');
   if (meta && p.description) meta.content = p.description;
+  // Adresse de référence pour les moteurs de recherche : une seule par projet
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = `https://dg-dev.pro/projet.html?id=${encodeURIComponent(p.id)}`;
+  document.head.append(canonical);
 
   // Images : couverture puis galerie, sans doublon
   const images = [...new Set([p.image_url, ...(p.gallery || [])].filter(Boolean))];
@@ -176,7 +181,9 @@ function fileNameFrom(url) {
 }
 
 function notFound(msg = "Ce projet n'existe pas ou a été supprimé.") {
-  document.title = `Projet introuvable — ${cfg.OWNER_NAME || "Portfolio"}`;
+  document.title = `Projet introuvable – ${cfg.OWNER_BRAND || "DG-Dev"}`;
+  // Page vide : à ne pas indexer
+  document.head.append(Object.assign(document.createElement("meta"), { name: "robots", content: "noindex" }));
   root.innerHTML = `<div class="state" style="margin-top:40px">
     <h3>Projet introuvable</h3>
     <p>${esc(msg)}</p>
